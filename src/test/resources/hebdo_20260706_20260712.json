@@ -1,0 +1,382 @@
+{
+  "uri": "https://www.donneesquebec.ca/recherche/dataset/d23b2e02-085d-43e5-9e6e-e1d558ebfdd5/resource/2c142b5e-44d0-478a-b5fb-1fd750eac8cf/download/hebdo_20260706_20260712.json",
+  "version": "1.1",
+  "extensions": [
+    "https://raw.githubusercontent.com/open-contracting-extensions/ocds_lots_extension/v1.1.5/extension.json"
+  ],
+  "publishedDate": "2026-07-13T01:18:11-04:00",
+  "publisher": {
+    "name": "Secrétariat du Conseil du trésor"
+  },
+  "license": "https://www.donneesquebec.ca/fr/licence/#cc-by",
+  "publicationPolicy": "https://www.donneesquebec.ca/recherche/dataset/systeme-electronique-dappel-doffres-seao#fiche_descriptive",
+  "releases": [
+    {
+      "ocid": "ocds-ec9k95-20026026",
+      "id": "20260709121848",
+      "date": "2026-07-09T08:18:48-04:00",
+      "tag": [
+        "contract"
+      ],
+      "initiationType": "tender",
+      "parties": [
+        {
+          "name": "Centre intégré de santé et de services sociaux de Lanaudière",
+          "id": "OP-70189",
+          "address": {
+            "streetAddress": "245, rue du Curé-Majeau,",
+            "locality": "Joliette",
+            "region": "QC",
+            "postalCode": "J6E8S8",
+            "countryName": "CAN"
+          },
+          "roles": [
+            "buyer"
+          ],
+          "details": {
+            "municipal": "0"
+          }
+        },
+        {
+          "name": "RESIDENCE LAFLEUR INC.",
+          "id": "FO-1144647022",
+          "address": {
+            "streetAddress": "101 ch. du Lac-Lambert,",
+            "locality": "Sainte-Angèle-de-Prémont",
+            "region": "QC",
+            "postalCode": "J0K1R0",
+            "countryName": "CAN"
+          },
+          "roles": [
+            "supplier"
+          ],
+          "details": {
+            "neq": "1144647022"
+          }
+        }
+      ],
+      "buyer": {
+        "name": "Centre intégré de santé et de services sociaux de Lanaudière",
+        "id": "OP-70189"
+      },
+      "tender": {
+        "id": "2024-277-9116-CR-GG",
+        "title": "SERV. HEB. RI - SANTÉ MENTALE ADULTE - RÉS. LAFLEUR (1 PLACE)",
+        "status": "complete",
+        "procuringEntity": {
+          "name": "Centre intégré de santé et de services sociaux de Lanaudière",
+          "id": "OP-70189"
+        },
+        "items": [
+          {
+            "id": "S7",
+            "description": "S7 - Services de santé et services sociaux",
+            "classification": {
+              "scheme": "UNSPSC",
+              "id": "85000000",
+              "description": "Soins de santé"
+            }
+          }
+        ],
+        "procurementMethod": "direct",
+        "procurementMethodDetails": "Contrat de gré à gré",
+        "procurementMethodRationale": "Article14 - Contrat dont le montant est inférieur au seuil d’appel d’offres public.",
+        "mainProcurementCategory": "services",
+        "additionalProcurementCategories": [
+          "Services professionnels"
+        ],
+        "tenderPeriod": {
+          "startDate": "2026-07-09T08:18:48-04:00"
+        },
+        "numberOfTenderers": 1,
+        "tenderers": [
+          {
+            "id": "FO-1144647022",
+            "name": "RESIDENCE LAFLEUR INC."
+          }
+        ],
+        "documents": [
+          {
+            "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9c45ee6f-e2f3-4109-8c5a-a2e8cf423791"
+          }
+        ]
+      },
+      "awards": [
+        {
+          "id": "20049807",
+          "status": "active",
+          "date": "2024-09-18T00:00:00-04:00",
+          "value": {
+            "amount": 40967.01,
+            "currency": "CAD",
+            "totalAmount": 81934.02
+          },
+          "suppliers": [
+            {
+              "name": "RESIDENCE LAFLEUR INC.",
+              "id": "FO-1144647022"
+            }
+          ]
+        }
+      ],
+      "contracts": [
+        {
+          "id": "20049807",
+          "awardID": "20049807",
+          "status": "active",
+          "value": {
+            "amount": 40967.01,
+            "currency": "CAD"
+          },
+          "dateSigned": "2024-09-18T00:00:00-04:00"
+        }
+      ],
+      "language": "fr"
+    },
+    {
+      "ocid": "ocds-ec9k95-20065884",
+      "id": "20260710203810",
+      "date": "2026-07-10T16:37:19-04:00",
+      "tag": [
+        "contractTermination"
+      ],
+      "initiationType": "tender",
+      "parties": [
+        {
+          "name": "CÉGEP Sherbrooke",
+          "id": "OP-58888",
+          "address": {
+            "streetAddress": "475, rue du Cégep,",
+            "locality": "Sherbrooke",
+            "region": "QC",
+            "postalCode": "J1E4K1",
+            "countryName": "CAN"
+          },
+          "roles": [
+            "buyer"
+          ],
+          "details": {
+            "municipal": "0"
+          }
+        },
+        {
+          "name": "Onirique Production",
+          "id": "FO-1178562832",
+          "address": {
+            "streetAddress": "386 rue de l'Ontario,",
+            "locality": "Sherbrooke",
+            "region": "QC",
+            "postalCode": "J1J3R2",
+            "countryName": "CAN"
+          },
+          "roles": [
+            "supplier"
+          ],
+          "details": {
+            "neq": "1178562832"
+          }
+        }
+      ],
+      "buyer": {
+        "name": "CÉGEP Sherbrooke",
+        "id": "OP-58888"
+      },
+      "tender": {
+        "id": "DMA242504469",
+        "title": "Accompagnement - Docu-vélo II",
+        "status": "complete",
+        "procuringEntity": {
+          "name": "CÉGEP Sherbrooke",
+          "id": "OP-58888"
+        },
+        "items": [
+          {
+            "id": "S15",
+            "description": "S15 - Services de communication, de photographie, de cartographie, d’impression et de publication",
+            "classification": {
+              "scheme": "UNSPSC",
+              "id": "82131603",
+              "description": "Production vidéo"
+            }
+          }
+        ],
+        "procurementMethod": "direct",
+        "procurementMethodDetails": "Contrat de gré à gré",
+        "procurementMethodRationale": "Article14 - Contrat dont le montant est inférieur au seuil d’appel d’offres public.",
+        "mainProcurementCategory": "services",
+        "additionalProcurementCategories": [
+          "Services professionnels"
+        ],
+        "tenderPeriod": {
+          "startDate": "2026-07-10T16:37:19-04:00"
+        },
+        "numberOfTenderers": 1,
+        "tenderers": [
+          {
+            "id": "FO-1178562832",
+            "name": "Onirique Production"
+          }
+        ],
+        "documents": [
+          {
+            "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6758bf71-03d3-442f-9573-44716adac0c9"
+          }
+        ]
+      },
+      "awards": [
+        {
+          "id": "20154383",
+          "status": "active",
+          "date": "2025-05-29T00:00:00-04:00",
+          "value": {
+            "amount": 39000,
+            "currency": "CAD"
+          },
+          "suppliers": [
+            {
+              "name": "Onirique Production",
+              "id": "FO-1178562832"
+            }
+          ]
+        }
+      ],
+      "contracts": [
+        {
+          "id": "20154383",
+          "awardID": "20154383",
+          "status": "terminated",
+          "period": {
+            "endDate": "2026-04-30T00:00:00-04:00"
+          },
+          "value": {
+            "amount": 39000,
+            "currency": "CAD"
+          },
+          "dateSigned": "2025-05-29T00:00:00-04:00"
+        }
+      ],
+      "language": "fr"
+    },
+    {
+      "ocid": "ocds-ec9k95-20084718",
+      "id": "20260710111556",
+      "date": "2026-07-10T07:15:56-04:00",
+      "tag": [
+        "contract"
+      ],
+      "initiationType": "tender",
+      "parties": [
+        {
+          "name": "Ministère de l'Éducation",
+          "id": "OP-81302",
+          "address": {
+            "streetAddress": "1035 de Chevrotière,27e étage",
+            "locality": "Québec",
+            "region": "QC",
+            "postalCode": "G1R5A5",
+            "countryName": "CAN"
+          },
+          "roles": [
+            "buyer"
+          ],
+          "details": {
+            "municipal": "0"
+          }
+        },
+        {
+          "name": "Baril, Daniel",
+          "id": "FO-2280685613",
+          "address": {
+            "streetAddress": "5278, avenue Coolbrook,",
+            "locality": "Montréal",
+            "region": "QC",
+            "postalCode": "H3X2L1",
+            "countryName": "CAN"
+          },
+          "roles": [
+            "supplier"
+          ],
+          "details": {
+            "neq": "2280685613"
+          }
+        }
+      ],
+      "buyer": {
+        "name": "Ministère de l'Éducation",
+        "id": "OP-81302"
+      },
+      "tender": {
+        "id": "350053400",
+        "title": "Service professionnel pour l'actualisation de la PGEAFC",
+        "status": "complete",
+        "procuringEntity": {
+          "name": "Ministère de l'Éducation",
+          "id": "OP-81302"
+        },
+        "items": [
+          {
+            "id": "S13",
+            "description": "S13 - Services de soutien professionnel et administratif et services de soutien à la gestion",
+            "classification": {
+              "scheme": "UNSPSC",
+              "id": "80101506",
+              "description": "Services-conseils en structure organisationnelle"
+            }
+          }
+        ],
+        "procurementMethod": "direct",
+        "procurementMethodDetails": "Contrat de gré à gré",
+        "procurementMethodRationale": "Article14 - Contrat dont le montant est inférieur au seuil d’appel d’offres public.",
+        "mainProcurementCategory": "services",
+        "additionalProcurementCategories": [
+          "Services professionnels"
+        ],
+        "tenderPeriod": {
+          "startDate": "2026-07-10T07:15:56-04:00"
+        },
+        "numberOfTenderers": 1,
+        "tenderers": [
+          {
+            "id": "FO-2280685613",
+            "name": "Baril, Daniel"
+          }
+        ],
+        "documents": [
+          {
+            "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=98b60fcc-6f3e-4f72-82a3-acdd2e9d6c39"
+          }
+        ]
+      },
+      "awards": [
+        {
+          "id": "20082288",
+          "status": "active",
+          "date": "2025-06-10T00:00:00-04:00",
+          "value": {
+            "amount": 104650,
+            "currency": "CAD"
+          },
+          "suppliers": [
+            {
+              "name": "Baril, Daniel",
+              "id": "FO-2280685613"
+            }
+          ]
+        }
+      ],
+      "contracts": [
+        {
+          "id": "20082288",
+          "awardID": "20082288",
+          "status": "active",
+          "value": {
+            "amount": 104650,
+            "currency": "CAD"
+          },
+          "dateSigned": "2025-06-10T00:00:00-04:00"
+        }
+      ],
+      "language": "fr"
+    }
+  ]
+}
