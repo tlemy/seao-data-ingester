@@ -12,17 +12,14 @@ public class Party
     @JsonProperty("id")
 	private String seaoId;
 
-    @JsonProperty("isBuyer")
-    private boolean isBuyer;
-
-    @JsonProperty("detail")
-    private String detail;
+    @JsonProperty("details")
+    private Details details;
 
     @JsonProperty("address")
     private Address address;
 
     @JsonProperty("roles")
-    private List<Role> roles;
+    private List<String> roles;
 
     public Party()
     {
@@ -38,14 +35,9 @@ public class Party
         return seaoId;
     }
 
-    public boolean isBuyer()
+    public Details getDetails()
     {
-        return isBuyer;
-    }
-
-    public String getDetail()
-    {
-        return detail;
+        return details;
     }
 
     public Address getAddress()
@@ -53,7 +45,7 @@ public class Party
         return address;
     }
 
-    public List<Role> getRoles()
+    public List<String> getRoles()
     {
         return roles;
     }
@@ -68,14 +60,9 @@ public class Party
 		this.seaoId = seaoId;
 	}
 
-	public void setBuyer(boolean isBuyer)
+	public void setDetail(Details details)
 	{
-		this.isBuyer = isBuyer;
-	}
-
-	public void setDetail(String detail)
-	{
-		this.detail = detail;
+		this.details = details;
 	}
 
 	public void setAddress(Address address)
@@ -83,7 +70,7 @@ public class Party
 		this.address = address;
 	}
 
-	public void setRoles(List<Role> roles)
+	public void setRoles(List<String> roles)
 	{
 		this.roles = roles;
 	}

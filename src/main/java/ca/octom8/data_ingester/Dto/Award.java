@@ -16,14 +16,8 @@ public class Award
     @JsonProperty("date")
     private Date startDate;
 
-    @JsonProperty("amount")
-    private int amountCents;
-
-    @JsonProperty("totalAmount")
-    private int totalAmountCents;
-
-    @JsonProperty("currency")
-    private String currency;
+    @JsonProperty("value")
+    private Value value;
 
     @JsonProperty("suppliers")
     private List<Supplier> suppliers;
@@ -47,19 +41,9 @@ public class Award
         return startDate;
     }
 
-    public int getAmountCents()
+    public Value getValue()
     {
-        return amountCents;
-    }
-
-    public int getTotalAmountCents()
-    {
-        return totalAmountCents;
-    }
-
-    public String getCurrency()
-    {
-        return currency;
+    	return value;
     }
 
     public List<Supplier> getSuppliers()
@@ -82,19 +66,9 @@ public class Award
 		this.startDate = startDate;
 	}
 
-	public void setAmountCents(int amountCents)
+	public void setValue(Value value)
 	{
-		this.amountCents = amountCents;
-	}
-
-	public void setTotalAmountCents(int totalAmountCents)
-	{
-		this.totalAmountCents = totalAmountCents;
-	}
-
-	public void setCurrency(String currency)
-	{
-		this.currency = currency;
+		this.value = value;
 	}
 
 	public void setSuppliers(List<Supplier> suppliers)

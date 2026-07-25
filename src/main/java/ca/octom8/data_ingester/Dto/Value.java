@@ -32,14 +32,14 @@ public class Value
         return currency;
     }
     
-    public void setAmount(int amount)
+    public void setAmount(float amount)
     {
-		this.amount = amount;
+		this.amount = (int) (amount * 100); // to get cents
 	}
 
-	public void setTotalAmount(Integer totalAmount)
+	public void setTotalAmount(float totalAmount)
 	{
-		this.totalAmount = totalAmount;
+		this.totalAmount = (int) (totalAmount * 100);
 	}
 
 	public void setCurrency(String currency)

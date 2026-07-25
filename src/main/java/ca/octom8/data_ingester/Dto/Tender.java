@@ -21,8 +21,8 @@ public class Tender
     @JsonProperty("mainProcurementCategory")
     private String procurementCategory;
 
-    @JsonProperty("startDate")
-    private java.sql.Date startDate;
+    @JsonProperty("tenderPeriod")
+    private TenderPeriod tenderPeriod;
 
     @JsonProperty("numberOfTenderers")
     private int numberTenderers;
@@ -62,9 +62,9 @@ public class Tender
         return procurementCategory;
     }
 
-    public java.sql.Date getStartDate()
+    public TenderPeriod getTenderPeriod()
     {
-        return startDate;
+        return tenderPeriod;
     }
 
     public int getNumberTenderers()
@@ -105,9 +105,9 @@ public class Tender
 		this.procurementCategory = procurementCategory;
 	}
 
-	public void setStartDate(java.sql.Date startDate)
+	public void setTenderPeriod(TenderPeriod tenderPeriod)
 	{
-		this.startDate = startDate;
+		this.tenderPeriod = tenderPeriod;
 	}
 
 	public void setNumberTenderers(int numberTenderers)

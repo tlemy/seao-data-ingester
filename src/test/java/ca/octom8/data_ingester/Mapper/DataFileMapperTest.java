@@ -79,14 +79,14 @@ public class DataFileMapperTest
 	}
 
 	@Test
-	public void whenJsonToDataFile_validTender() // TODO: correct
+	public void whenJsonToDataFile_validTender()
 	{
 		assertEquals("2024-277-9116-CR-GG", tender.getSeaoId());
 		assertEquals("SERV. HEB. RI - SANTÉ MENTALE ADULTE - RÉS. LAFLEUR (1 PLACE)", tender.getTitle());
 		assertEquals("complete", tender.getSeaoStatus());
 		assertEquals("direct", tender.getProcurementMethod());
 		assertEquals("services", tender.getProcurementCategory());
-		assertEquals(Date.valueOf("2026-07-09").toString(), tender.getStartDate().toString());
+		assertEquals(Date.valueOf("2026-07-09").toString(), tender.getTenderPeriod().getStartDate().toString());
 		assertEquals(1, tender.getNumberTenderers());
 		assertEquals("Centre intégré de santé et de services sociaux de Lanaudière", tender.getProcuringEntity().getSeaoName());
 		assertEquals("OP-70189", tender.getProcuringEntity().getSeaoPartyId());
@@ -94,23 +94,23 @@ public class DataFileMapperTest
 	}
 
 	@Test
-	public void whenJsonToDataFile_validItem() // TODO: correct
+	public void whenJsonToDataFile_validItem()
 	{
 		assertEquals("S7", item.getSeaoId());
 		assertEquals("S7 - Services de santé et services sociaux", item.getSeaoDescription());
-		assertEquals("85000000", item.getClassId());
-		assertEquals("Soins de santé", item.getClassDesc());
+		assertEquals("85000000", item.getClassification().getClassId());
+		assertEquals("Soins de santé", item.getClassification().getDescription());
 	}
 
 	@Test
-	public void whenJsonToDataFile_validBuyerParty() // TODO: correct
+	public void whenJsonToDataFile_validBuyerParty()
 	{
 		assertEquals("Centre intégré de santé et de services sociaux de Lanaudière", buyer.getSeaoName());
 		assertEquals("OP-70189", buyer.getSeaoId());
-		assertEquals(true, buyer.isBuyer());
-		assertEquals("0", buyer.getDetail());
+		assertEquals("buyer", buyer.getRoles().get(0));
+		assertEquals("0", buyer.getDetails().getMunicipal());
 		assertEquals(1, buyer.getRoles().size());
-		assertEquals("buyer", buyer.getRoles().get(0).getTagName());
+		assertEquals("buyer", buyer.getRoles().get(0));
 	}
 
 	@Test
@@ -124,14 +124,14 @@ public class DataFileMapperTest
 	}
 
 	@Test
-	public void whenJsonToDataFile_validSupplierParty() // TODO: correct
+	public void whenJsonToDataFile_validSupplierParty()
 	{
 		assertEquals("RESIDENCE LAFLEUR INC.", supplier.getSeaoName());
 		assertEquals("FO-1144647022", supplier.getSeaoId());
-		assertEquals(false, supplier.isBuyer());
-		assertEquals("1144647022", supplier.getDetail());
+		assertEquals("supplier", supplier.getRoles().get(0));
+		assertEquals("1144647022", supplier.getDetails().getNeq());
 		assertEquals(1, supplier.getRoles().size());
-		assertEquals("supplier", supplier.getRoles().get(0).getTagName());
+		assertEquals("supplier", supplier.getRoles().get(0));
 	}
 
 	@Test
@@ -145,26 +145,26 @@ public class DataFileMapperTest
 	}
 
 	@Test
-	public void whenJsonToDataFile_validAward() // TODO: correct
+	public void whenJsonToDataFile_validAward()
 	{
 		assertEquals("20049807", award.getSeaoId());
 		assertEquals("active", award.getSeaoStatus());
 		assertEquals(Date.valueOf("2024-09-18"), award.getStartDate());
-		assertEquals(4096701, award.getAmountCents());
-		assertEquals(8193402, award.getTotalAmountCents());
-		assertEquals("CAD", award.getCurrency());
+		assertEquals(4096701, award.getValue().getAmount());
+		assertEquals(8193402, award.getValue().getTotalAmount());
+		assertEquals("CAD", award.getValue().getCurrency());
 		assertEquals(1, award.getSuppliers().size());
 		assertEquals("RESIDENCE LAFLEUR INC.", award.getSuppliers().get(0).getSeaoName());
 		assertEquals("FO-1144647022", award.getSuppliers().get(0).getSeaoId());
 	}
 
 	@Test
-	public void whenJsonToDataFile_validContract() // TODO: correct
+	public void whenJsonToDataFile_validContract()
 	{
 		assertEquals("20049807", contract.getSeaoId());
 		assertEquals("20049807", contract.getAwardId());
 		assertEquals(Date.valueOf("2024-09-18"), contract.getEndDate());
-		assertEquals(4096701, contract.getAmountCents());
-		assertEquals("CAD", contract.getCurrency());
+		assertEquals(4096701, contract.getValue().getAmount());
+		assertEquals("CAD", contract.getValue().getCurrency());
 	}
 }

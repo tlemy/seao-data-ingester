@@ -15,11 +15,8 @@ public class Contract
     @JsonProperty("dateSigned")
     private Date endDate;
 
-    @JsonProperty("amount")
-    private int amountCents;
-
-    @JsonProperty("currency")
-    private String currency;
+    @JsonProperty("value")
+    private Value value;
 
     public Contract()
     {
@@ -40,14 +37,9 @@ public class Contract
         return endDate;
     }
 
-    public int getAmountCents()
+    public Value getValue()
     {
-        return amountCents;
-    }
-
-    public String getCurrency()
-    {
-        return currency;
+    	return this.value;
     }
     
     public void setSeaoId(String seaoId)
@@ -65,13 +57,8 @@ public class Contract
 		this.endDate = endDate;
 	}
 
-	public void setAmountCents(int amountCents)
+	public void setValue(Value value)
 	{
-		this.amountCents = amountCents;
-	}
-
-	public void setCurrency(String currency)
-	{
-		this.currency = currency;
+		this.value = value;
 	}
 }

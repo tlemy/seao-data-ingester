@@ -10,11 +10,8 @@ public class Item
     @JsonProperty("description")
 	private String seaoDescription;
 
-    @JsonProperty("classId")
-    private String classId;
-
-    @JsonProperty("classDesc")
-    private String classDesc;
+    @JsonProperty("classification")
+    private Classification classification;
 
     public Item()
     {
@@ -30,16 +27,11 @@ public class Item
         return seaoDescription;
     }
 
-    public String getClassId()
+    public Classification getClassification()
     {
-        return classId;
+        return classification;
     }
 
-    public String getClassDesc()
-    {
-        return classDesc;
-    }
-    
     public void setSeaoId(String seaoId)
     {
 		this.seaoId = seaoId;
@@ -50,13 +42,8 @@ public class Item
 		this.seaoDescription = seaoDescription;
 	}
 
-	public void setClassId(String classId)
+	public void setClassification(Classification classification)
 	{
-		this.classId = classId;
-	}
-
-	public void setClassDesc(String classDesc)
-	{
-		this.classDesc = classDesc;
+		this.classification = classification;
 	}
 }

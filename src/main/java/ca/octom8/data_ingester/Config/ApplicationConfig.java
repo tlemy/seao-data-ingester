@@ -27,6 +27,8 @@ public class ApplicationConfig
 
     private String loaderFormatAttributeName;
     
+    private String version;
+    
     public ApplicationConfig(String filename)
     {
     	Properties props = new Properties();
@@ -44,6 +46,7 @@ public class ApplicationConfig
             loaderIdAttributeName = props.getProperty("data.loader.attribute.id-name");
     		loaderUrlAttributeName = props.getProperty("data.loader.attribute.url-name");
     		loaderFormatAttributeName = props.getProperty("data.loader.attribute.format-name");
+    		version = props.getProperty("data.seao.version");
     	}
     	catch (Exception e)
     	{
@@ -95,4 +98,9 @@ public class ApplicationConfig
     {
         return loaderFormatAttributeName;
     }
+
+	public String getVersion()
+	{
+		return version;
+	}
 }

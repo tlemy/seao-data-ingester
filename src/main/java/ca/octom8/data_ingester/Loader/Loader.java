@@ -1,6 +1,5 @@
 package ca.octom8.data_ingester.Loader;
 
-import org.springframework.stereotype.Component;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -16,7 +15,6 @@ import java.nio.file.Path;
 import java.util.LinkedList;
 import java.util.List;
 
-@Component
 public class Loader
 {
     private ApplicationConfig config;
@@ -68,7 +66,7 @@ public class Loader
         return null;
     }
 
-    String retrieveResourceContentDownloadLink(Resource resource)
+    public String retrieveResourceContentDownloadLink(Resource resource)
     {
         Document doc = loadResourcePage(resource);
         Elements list = doc.getElementsByAttribute("download");
