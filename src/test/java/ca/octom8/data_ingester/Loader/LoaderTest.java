@@ -32,16 +32,11 @@ public class LoaderTest
 
     private static String downloadLink;
 
-    private static String json;
-
-    private static Release release;
-    
     @BeforeAll
     public static void init()
     {
-    	ApplicationConfig config = new ApplicationConfig("src/test/resources/application.properties");
         SeaoClient client = new SeaoClient();
-    	loader = new Loader(config, client);
+    	loader = new Loader(client);
     	resource = new Resource(ID, NAME, FORMAT);
     	list = loader.retriveFileList();;
         downloadLink = loader.retrieveResourceContentDownloadLink(resource);

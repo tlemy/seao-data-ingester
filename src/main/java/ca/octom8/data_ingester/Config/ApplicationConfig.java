@@ -3,10 +3,6 @@ package ca.octom8.data_ingester.Config;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.PropertySource;
-
 public class ApplicationConfig
 {
     private String loaderSeaoUrl;
@@ -29,7 +25,17 @@ public class ApplicationConfig
     
     private String version;
     
-    public ApplicationConfig(String filename)
+    private String dbUrl;
+
+    private String dbUser;
+
+    private String dbPass;
+
+    private String sqlResourceInsert;
+    
+    private static ApplicationConfig instance = null;
+    
+    private ApplicationConfig(String filename)
     {
     	Properties props = new Properties();
     	
@@ -47,11 +53,24 @@ public class ApplicationConfig
     		loaderUrlAttributeName = props.getProperty("data.loader.attribute.url-name");
     		loaderFormatAttributeName = props.getProperty("data.loader.attribute.format-name");
     		version = props.getProperty("data.seao.version");
-    	}
+            dbUrl = props.getProperty("data.seao.db");
+            dbUser = props.getProperty("data.seao.user");
+            dbPass = props.getProperty("data.seao.pass");
+            sqlResourceInsert = props.getProperty("data.sql.resource.insert");
+    	}	
     	catch (Exception e)
     	{
     		System.out.println(e.getMessage());
     	}
+    }
+    
+    public static ApplicationConfig getInstance()
+    {
+    	if (instance == null)
+    	{
+    		instance = new ApplicationConfig("src/main/resources/application.properties");
+    	}
+    	return instance;
     }
 
     public String getLoaderSeaoUrl()
@@ -103,4 +122,24 @@ public class ApplicationConfig
 	{
 		return version;
 	}
+
+    public String getDbUrl()
+    {
+        return dbUrl;
+    }
+
+    public String getDbUser()
+    {
+        return dbUser;
+    }
+
+    public String getDbPass()
+    {
+        return dbPass;
+	}
+
+    public String getSqlResourceInsert()
+    {
+        return sqlResourceInsert;
+    }
 }

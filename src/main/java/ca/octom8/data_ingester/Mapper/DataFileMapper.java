@@ -7,15 +7,28 @@ import ca.octom8.data_ingester.Dto.DataFile;
 
 public class DataFileMapper
 {
-	private static final ObjectMapper mapper = new ObjectMapper();
+	private ObjectMapper mapper;
 	
-	static {
+	private static DataFileMapper instance;
+	
+	private DataFileMapper()
+	{
+		mapper = new ObjectMapper();
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 	}
 	
-	public static DataFile jsonToDataFile(String json)
+	public static DataFileMapper getInstance()
+	{
+		if (instance == null)
+		{
+			instance = new DataFileMapper();
+		}
+		return instance;
+	}
+	
+	public DataFile jsonToDataFile(String json)
     {
-		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		
 		
         try
         {

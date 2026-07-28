@@ -17,15 +17,12 @@ import java.util.List;
 
 public class Loader
 {
-    private ApplicationConfig config;
-
     private SeaoClient client;
 
     private String title;
 
-    public Loader(ApplicationConfig config, SeaoClient client)
+    public Loader(SeaoClient client)
     {
-        this.config = config;
         this.client = client;
     }
     
@@ -36,6 +33,8 @@ public class Loader
 
     Document loadListPage()
     {
+    	ApplicationConfig config = ApplicationConfig.getInstance();
+    	
         try
         {
             Document doc = Jsoup.connect(config.getLoaderSeaoUrl()).get();
@@ -52,6 +51,8 @@ public class Loader
 
     Document loadResourcePage(Resource resource)
     {
+    	ApplicationConfig config = ApplicationConfig.getInstance();
+    	
         try 
         {
             Document doc = Jsoup.connect(String.format("%s/resource/%s", config.getLoaderSeaoUrl(), resource.getId())).get();
@@ -68,6 +69,7 @@ public class Loader
 
     public String retrieveResourceContentDownloadLink(Resource resource)
     {
+    	ApplicationConfig config = ApplicationConfig.getInstance();
         Document doc = loadResourcePage(resource);
         Elements list = doc.getElementsByAttribute("download");
         
@@ -76,6 +78,7 @@ public class Loader
     
     public List<Resource> retriveFileList()
     {
+    	ApplicationConfig config = ApplicationConfig.getInstance();
         Document doc = loadListPage();
         List<Resource> files = new LinkedList<>();
         Elements list = doc.getElementsByClass(config.getLoaderItemClassName());
@@ -96,6 +99,7 @@ public class Loader
 
     public Path downloadFileForResource(String filename, String url)
     {
+    	ApplicationConfig config = ApplicationConfig.getInstance();
     	HttpResponse<byte[]> response = client.makeHttpRequest(url);
 
         if (response != null && response.statusCode() >= 200 && response.statusCode() < 300)

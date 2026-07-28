@@ -15,6 +15,7 @@ import ca.octom8.data_ingester.Dto.DataFile;
 import ca.octom8.data_ingester.Loader.Loader;
 import ca.octom8.data_ingester.Mapper.DataFileMapper;
 import ca.octom8.data_ingester.Model.Resource;
+import ca.octom8.data_ingester.Repository.ResourceSeaoRepository;
 import ca.octom8.data_ingester.Utilities.FileUtilities;
 
 @SpringBootApplication
@@ -22,9 +23,7 @@ public class DataIngesterApplication implements CommandLineRunner
 {
 	private static SeaoClient client = new SeaoClient();
 	
-	private static ApplicationConfig config = new ApplicationConfig("src/main/resources/application.properties");
-	
-	private static Loader loader = new Loader(config, client);
+	private static Loader loader = new Loader(client);
 
 	public static void main(String[] args)
 	{
@@ -34,6 +33,7 @@ public class DataIngesterApplication implements CommandLineRunner
 	@Override
 	public void run(String... args)
 	{
+		ApplicationConfig config = ApplicationConfig.getInstance();
 		List<Resource> resources = loader.retriveFileList();
 		int loadSize = resources.size();
 		int success = 0;
@@ -52,6 +52,8 @@ public class DataIngesterApplication implements CommandLineRunner
 					throw new Exception(String.format("Invalid version: %s", data.getVersion()));
 				}
 				
+				ResourceSeaoRepository.saveResource(resources.get(i));
+				
 				System.out.println(String.format("Loaded: %s", resources.get(i).getName()));
 				success += 1;
 			}
@@ -67,6 +69,8 @@ public class DataIngesterApplication implements CommandLineRunner
 	
 	private DataFile retrieveDataFile(Resource resource)
 	{
+		DataFileMapper mapper = DataFileMapper.getInstance();
+		
 		try 
 		{
 			String url = loader.retrieveResourceContentDownloadLink(resource);
@@ -74,7 +78,7 @@ public class DataIngesterApplication implements CommandLineRunner
 			String json = FileUtilities.obtainContentFromFile(path.toString());
 			Files.delete(path);
 			
-			return DataFileMapper.jsonToDataFile(json);
+			return mapper.jsonToDataFile(json);
 		} 
 		catch (IOException e) {
 			e.printStackTrace();

@@ -11,7 +11,7 @@ public class ApplicationConfigTest
 
     private static final String DOWNLOAD_PATH = "/home/tlemy/Downloads/";
 
-    private ApplicationConfig config = new ApplicationConfig("src/test/resources/application.properties");
+    private ApplicationConfig config = ApplicationConfig.getInstance();
 
     @Test
     public void whenGetDownloadPath_pathNotNull()

@@ -44,9 +44,10 @@ public class DataFileMapperTest
 	@BeforeAll
 	public static void init()
 	{
-		json = FileUtilities.obtainContentFromFile("src/test/resources/hebdo_20260706_20260712.json");
+		DataFileMapper mapper = DataFileMapper.getInstance();
 		
-		file = DataFileMapper.jsonToDataFile(json);
+		json = FileUtilities.obtainContentFromFile("src/test/resources/hebdo_20260706_20260712.json");
+		file = mapper.jsonToDataFile(json);
 		release = file.getReleases().get(0);
 		tender = release.getTender();
 		item = tender.getItems().get(0);
