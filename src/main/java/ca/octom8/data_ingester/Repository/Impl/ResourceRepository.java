@@ -1,23 +1,21 @@
-package ca.octom8.data_ingester.Repository;
+package ca.octom8.data_ingester.Repository.Impl;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Model.Resource;
 
-public class ResourceSeaoRepository
+public class ResourceRepository
 {	
-	public static void saveResource(Resource resource)
+	public void saveResource(Connection conn, Resource resource)
 	{
 		ApplicationConfig config = ApplicationConfig.getInstance();
-
+		
 		try
 		{
-			PreparedStatement statement = 
-				BaseSeaoRepository.getInstance()
-					.getConnection()
-					.prepareStatement(config.getSqlResourceInsert());
+			PreparedStatement statement = conn.prepareStatement(config.getSqlResourceInsert());
 			
 			statement.setString(1, resource.getId());
 			statement.setString(2, resource.getName());

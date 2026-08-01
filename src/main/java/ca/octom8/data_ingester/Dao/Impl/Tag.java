@@ -1,6 +1,8 @@
-package ca.octom8.data_ingester.Dao;
+package ca.octom8.data_ingester.Dao.Impl;
 
-public class Tag
+import ca.octom8.data_ingester.Dao.Dao;
+
+public class Tag implements Dao
 {
     private int releaseId;
 

@@ -1,8 +1,10 @@
-package ca.octom8.data_ingester.Dao;
+package ca.octom8.data_ingester.Dao.Impl;
 
 import java.sql.Date;
 
-public class Release
+import ca.octom8.data_ingester.Dao.Dao;
+
+public class Release implements Dao
 {
     private String ocid;
 

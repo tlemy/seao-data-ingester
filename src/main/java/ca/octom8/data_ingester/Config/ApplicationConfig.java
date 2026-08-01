@@ -32,6 +32,28 @@ public class ApplicationConfig
     private String dbPass;
 
     private String sqlResourceInsert;
+
+    private String sqlReleaseUpsert;
+
+    private String sqlTenderUpsert;
+
+    private String sqlItemInsert;
+
+    private String sqlProcuringEntityInsert;
+
+    private String sqlAwardUpsert;
+
+    private String sqlSupplierInsert;
+
+    private String sqlContractUpsert;
+
+    private String sqlPartyInsert;
+
+    private String sqlAddressInsert;
+
+    private String sqlRoleInsert;
+
+    private String sqlTagInsert;
     
     private static ApplicationConfig instance = null;
     
@@ -57,6 +79,17 @@ public class ApplicationConfig
             dbUser = props.getProperty("data.seao.user");
             dbPass = props.getProperty("data.seao.pass");
             sqlResourceInsert = props.getProperty("data.sql.resource.insert");
+            sqlReleaseUpsert = props.getProperty("data.sql.release.upsert");
+            sqlTenderUpsert = props.getProperty("data.sql.tender.upsert");
+            sqlItemInsert = props.getProperty("data.sql.item.insert");
+            sqlProcuringEntityInsert = props.getProperty("data.sql.procuringEntity.insert");
+            sqlAwardUpsert = props.getProperty("data.sql.award.upsert");
+            sqlSupplierInsert = props.getProperty("data.sql.supplier.insert");
+            sqlContractUpsert = props.getProperty("data.sql.contract.upsert");
+            sqlPartyInsert = props.getProperty("data.sql.party.insert");
+            sqlAddressInsert = props.getProperty("data.sql.address.insert");
+            sqlRoleInsert = props.getProperty("data.sql.role.insert");
+            sqlTagInsert = props.getProperty("data.sql.tag.insert");
     	}	
     	catch (Exception e)
     	{
@@ -141,5 +174,60 @@ public class ApplicationConfig
     public String getSqlResourceInsert()
     {
         return sqlResourceInsert;
+    }
+
+    public String getSqlReleaseUpsert()
+    {
+        return sqlReleaseUpsert;
+    }
+
+    public String getSqlTenderUpsert()
+    {
+        return sqlTenderUpsert;
+    }
+
+    public String getSqlItemInsert()
+    {
+        return sqlItemInsert;
+    }
+
+    public String getSqlProcuringEntityInsert()
+    {
+        return sqlProcuringEntityInsert;
+    }
+
+    public String getSqlAwardUpsert()
+    {
+        return sqlAwardUpsert;
+    }
+
+    public String getSqlSupplierInsert()
+    {
+        return sqlSupplierInsert;
+    }
+
+    public String getSqlContractUpsert()
+    {
+        return sqlContractUpsert;
+    }
+
+    public String getSqlPartyInsert()
+    {
+        return sqlPartyInsert;
+    }
+
+    public String getSqlAddressInsert()
+    {
+        return sqlAddressInsert;
+    }
+
+    public String getSqlRoleInsert()
+    {
+        return sqlRoleInsert;
+    }
+
+    public String getSqlTagInsert()
+    {
+        return sqlTagInsert;
     }
 }

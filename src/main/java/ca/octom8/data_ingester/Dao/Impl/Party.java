@@ -1,6 +1,8 @@
-package ca.octom8.data_ingester.Dao;
+package ca.octom8.data_ingester.Dao.Impl;
 
-public class Party
+import ca.octom8.data_ingester.Dao.Dao;
+
+public class Party implements Dao
 {
     private int releaseId;
 
@@ -8,16 +10,13 @@ public class Party
 
     private String seaoId;
 
-    private boolean isBuyer;
-
     private String detail;
 
-    public Party(int releaseId, String seaoName, String seaoId, boolean isBuyer, String detail)
+    public Party(int releaseId, String seaoName, String seaoId, String detail)
     {
         this.releaseId = releaseId;
         this.seaoName = seaoName;
         this.seaoId = seaoId;
-        this.isBuyer = isBuyer;
         this.detail = detail;
     }
 
@@ -34,11 +33,6 @@ public class Party
     public String getSeaoId()
     {
         return seaoId;
-    }
-
-    public boolean isBuyer()
-    {
-        return isBuyer;
     }
 
     public String getDetail()

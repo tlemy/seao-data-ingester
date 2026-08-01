@@ -1,6 +1,8 @@
-package ca.octom8.data_ingester.Dao;
+package ca.octom8.data_ingester.Dao.Impl;
 
-public class Supplier
+import ca.octom8.data_ingester.Dao.Dao;
+
+public class Supplier implements Dao
 {
     private int awardId;
 

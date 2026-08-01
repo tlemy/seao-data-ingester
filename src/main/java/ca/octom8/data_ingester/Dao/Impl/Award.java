@@ -1,8 +1,10 @@
-package ca.octom8.data_ingester.Dao;
+package ca.octom8.data_ingester.Dao.Impl;
 
 import java.sql.Date;
 
-public class Award
+import ca.octom8.data_ingester.Dao.Dao;
+
+public class Award implements Dao
 {
     private int releaseId;
 
@@ -14,11 +16,11 @@ public class Award
 
     private int amountCents;
     
-    private int totalAmountCents;
+    private Integer totalAmountCents;
     
     private String currency;
 
-    public Award(int releaseId, String seaoId, String seaoStatus, Date startDate, int amountCents, int totalAmountCents, String currency)
+    public Award(int releaseId, String seaoId, String seaoStatus, Date startDate, int amountCents, Integer totalAmountCents, String currency)
     {
         this.releaseId = releaseId;
         this.seaoId = seaoId;
@@ -54,7 +56,7 @@ public class Award
         return amountCents;
     }
 
-    public int getTotalAmountCents()
+    public Integer getTotalAmountCents()
     {
         return totalAmountCents;
     }
