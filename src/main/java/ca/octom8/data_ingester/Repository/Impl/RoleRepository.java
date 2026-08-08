@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Role;
 
 public class RoleRepository
 {
-    public void insert(Connection conn, Role role) throws SQLException
+    private final Connection conn;
+
+    public RoleRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(Role role) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

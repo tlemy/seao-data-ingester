@@ -10,7 +10,14 @@ import ca.octom8.data_ingester.Dao.Release;
 
 public class ReleaseRepository
 {
-    public int upsert(Connection conn, Release release) throws SQLException
+    private final Connection conn;
+
+    public ReleaseRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public int upsert(Release release) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

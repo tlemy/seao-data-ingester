@@ -22,31 +22,42 @@ public class DataFileRepository
 {
 	private Connection conn;
 	
-	private AddressRepository addrRepo = new AddressRepository();
+    private AddressRepository addrRepo;
 	
-	private AwardRepository awardRepo = new AwardRepository();
+    private AwardRepository awardRepo;
 	
-	private ContractRepository contrRepo = new ContractRepository();
+    private ContractRepository contrRepo;
 	
-	private ItemRepository itemRepo = new ItemRepository();
+    private ItemRepository itemRepo;
 	
-	private PartyRepository partyRepo = new PartyRepository();
+    private PartyRepository partyRepo;
 	
-	private ProcuringEntityRepository procRepo = new ProcuringEntityRepository();
+    private ProcuringEntityRepository procRepo;
 	
-	private ReleaseRepository relRepo = new ReleaseRepository();
+    private ReleaseRepository relRepo;
 	
-	private RoleRepository roleRepo = new RoleRepository();
+    private RoleRepository roleRepo;
 	
-	private SupplierRepository supRepo = new SupplierRepository();
+    private SupplierRepository supRepo;
 	
-	private TagRepository tagRepo = new TagRepository();
+    private TagRepository tagRepo;
 	
-	private TenderRepository tenRepo = new TenderRepository();
+    private TenderRepository tenRepo;
 	
 	public DataFileRepository(Connection connection)
 	{
 		this.conn = connection;
+        this.addrRepo = new AddressRepository(connection);
+        this.awardRepo = new AwardRepository(connection);
+        this.contrRepo = new ContractRepository(connection);
+        this.itemRepo = new ItemRepository(connection);
+        this.partyRepo = new PartyRepository(connection);
+        this.procRepo = new ProcuringEntityRepository(connection);
+        this.relRepo = new ReleaseRepository(connection);
+        this.roleRepo = new RoleRepository(connection);
+        this.supRepo = new SupplierRepository(connection);
+        this.tagRepo = new TagRepository(connection);
+        this.tenRepo = new TenderRepository(connection);
 	}
 	
     public void save(DataFile dataFile)
@@ -92,7 +103,7 @@ public class DataFileRepository
 
     private void saveRelease(ca.octom8.data_ingester.Dto.Release dtoRelease) throws SQLException
     {
-        int releaseId = relRepo.upsert(conn, new Release(
+        int releaseId = relRepo.upsert(new Release(
             dtoRelease.getOcid(),
             dtoRelease.getSeaoId(),
             dtoRelease.getDatePublication()
@@ -116,7 +127,7 @@ public class DataFileRepository
             ? dtoTender.getTenderPeriod().getStartDate()
             : null;
 
-        int tenderId = tenRepo.upsert(conn, new Tender(
+        int tenderId = tenRepo.upsert(new Tender(
             releaseId,
             dtoTender.getSeaoId(),
             dtoTender.getTitle(),
@@ -135,7 +146,7 @@ public class DataFileRepository
                 String classId = classification != null ? classification.getClassId() : null;
                 String classDesc = classification != null ? classification.getDescription() : null;
 
-                itemRepo.insert(conn, new Item(
+                itemRepo.insert(new Item(
                     tenderId,
                     dtoItem.getSeaoId(),
                     dtoItem.getSeaoDescription(),
@@ -148,7 +159,7 @@ public class DataFileRepository
         if (dtoTender.getProcuringEntity() != null)
         {
             ca.octom8.data_ingester.Dto.ProcuringEntity dtoPE = dtoTender.getProcuringEntity();
-            procRepo.insert(conn, new ProcuringEntity(
+            procRepo.insert(new ProcuringEntity(
                 tenderId,
                 dtoPE.getSeaoName(),
                 dtoPE.getSeaoPartyId()
@@ -170,7 +181,7 @@ public class DataFileRepository
             Integer totalAmountCents = value != null ? value.getTotalAmount() : null;
             String currency = value != null ? value.getCurrency() : null;
 
-            int awardId = awardRepo.upsert(conn, new Award(
+            int awardId = awardRepo.upsert(new Award(
                 releaseId,
                 dtoAward.getSeaoId(),
                 dtoAward.getSeaoStatus(),
@@ -184,7 +195,7 @@ public class DataFileRepository
             {
                 for (ca.octom8.data_ingester.Dto.Supplier dtoSupplier : dtoAward.getSuppliers())
                 {
-                    supRepo.insert(conn, new Supplier(
+                    supRepo.insert(new Supplier(
                         awardId,
                         dtoSupplier.getSeaoName(),
                         dtoSupplier.getSeaoId()
@@ -207,7 +218,7 @@ public class DataFileRepository
             int amountCents = value != null ? value.getAmount() : 0;
             String currency = value != null ? value.getCurrency() : null;
 
-            contrRepo.upsert(conn, new Contract(
+            contrRepo.upsert(new Contract(
                 releaseId,
                 dtoContract.getAwardId(),
                 dtoContract.getSeaoId(),
@@ -236,7 +247,7 @@ public class DataFileRepository
                     : details.getMunicipal();
             }
 
-            int partyId = partyRepo.insert(conn, new Party(
+            int partyId = partyRepo.insert(new Party(
                 releaseId,
                 dtoParty.getSeaoName(),
                 dtoParty.getSeaoId(),
@@ -246,7 +257,7 @@ public class DataFileRepository
             if (dtoParty.getAddress() != null)
             {
                 ca.octom8.data_ingester.Dto.Address dtoAddress = dtoParty.getAddress();
-                addrRepo.insert(conn, new Address(
+                addrRepo.insert(new Address(
                     partyId,
                     dtoAddress.getStreet(),
                     dtoAddress.getCity(),
@@ -260,7 +271,7 @@ public class DataFileRepository
             {
                 for (String roleName : dtoParty.getRoles())
                 {
-                    roleRepo.insert(conn, new Role(partyId, roleName));
+                    roleRepo.insert(new Role(partyId, roleName));
                 }
             }
         }
@@ -275,7 +286,7 @@ public class DataFileRepository
 
         for (String tagName : dtoTags)
         {
-            tagRepo.insert(conn, new Tag(releaseId, tagName));
+            tagRepo.insert(new Tag(releaseId, tagName));
         }
     }
 }

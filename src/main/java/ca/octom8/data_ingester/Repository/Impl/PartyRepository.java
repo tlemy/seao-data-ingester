@@ -10,7 +10,14 @@ import ca.octom8.data_ingester.Dao.Party;
 
 public class PartyRepository
 {
-    public int insert(Connection conn, Party party) throws SQLException
+    private final Connection conn;
+
+    public PartyRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public int insert(Party party) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

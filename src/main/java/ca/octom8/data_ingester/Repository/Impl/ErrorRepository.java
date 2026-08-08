@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Error;
 
 public class ErrorRepository
 {
-    public void insert(Connection conn, Error error) throws SQLException
+    private final Connection conn;
+
+    public ErrorRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(Error error) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

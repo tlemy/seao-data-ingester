@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.ProcuringEntity;
 
 public class ProcuringEntityRepository
 {
-    public void insert(Connection conn, ProcuringEntity procuringEntity) throws SQLException
+    private final Connection conn;
+
+    public ProcuringEntityRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(ProcuringEntity procuringEntity) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

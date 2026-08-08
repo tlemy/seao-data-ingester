@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Contract;
 
 public class ContractRepository
 {
-    public void upsert(Connection conn, Contract contract) throws SQLException
+    private final Connection conn;
+
+    public ContractRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void upsert(Contract contract) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

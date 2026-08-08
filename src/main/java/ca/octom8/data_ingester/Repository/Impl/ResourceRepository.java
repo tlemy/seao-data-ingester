@@ -2,29 +2,41 @@ package ca.octom8.data_ingester.Repository.Impl;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
-import ca.octom8.data_ingester.Model.Resource;
+import ca.octom8.data_ingester.Dao.Resource;
 
 public class ResourceRepository
 {	
-	public void saveResource(Connection conn, Resource resource)
+	private final Connection conn;
+
+	public ResourceRepository(Connection conn)
+	{
+		this.conn = conn;
+	}
+
+	public Integer saveResource(Resource resource) throws SQLException
 	{
 		ApplicationConfig config = ApplicationConfig.getInstance();
 		
-		try
+		try (PreparedStatement stmt = conn.prepareStatement(config.getSqlResourceInsert(), Statement.RETURN_GENERATED_KEYS))
 		{
-			PreparedStatement statement = conn.prepareStatement(config.getSqlResourceInsert());
+			stmt.setString(1, resource.getSeaoId());
+			stmt.setString(2, resource.getName());
+			stmt.setString(3, resource.getFormat());
+			stmt.executeUpdate();
 			
-			statement.setString(1, resource.getId());
-			statement.setString(2, resource.getName());
-			statement.setString(3, resource.getFormat());
-			statement.execute();
+			try (ResultSet rs = stmt.getGeneratedKeys())
+            {
+                if (rs.next())
+                {
+                    return rs.getInt(1);
+                }
+            }
 		}
-		catch (SQLException e)
-		{
-			e.printStackTrace();
-		}
+		return null;
 	}
 }

@@ -1,23 +1,23 @@
-package ca.octom8.data_ingester.Model;
+package ca.octom8.data_ingester.Dto;
 
 public class Resource
 {
-    private String id;
+    private String seaoId;
 
     private String name;
 
     private String format;
 
-    public Resource(String id, String name, String format)
+    public Resource(String seaoId, String name, String format)
     {
-       this.id = id;
+       this.seaoId = seaoId;
        this.name = name;
        this.format = format;
     }
 
-    public String getId()
+    public String getSeaoId()
     {
-        return this.id;
+        return this.seaoId;
     }
 
     public String getName()

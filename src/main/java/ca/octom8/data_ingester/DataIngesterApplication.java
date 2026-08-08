@@ -13,11 +13,14 @@ import ca.octom8.data_ingester.Client.SeaoClient;
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.DataSource.DataSource;
 import ca.octom8.data_ingester.DataSource.DataSourceImpl;
+import ca.octom8.data_ingester.Dao.Error;
+import ca.octom8.data_ingester.Dao.Resource;
 import ca.octom8.data_ingester.Dto.DataFile;
+import ca.octom8.data_ingester.Exception.InvalidVersionException;
 import ca.octom8.data_ingester.Loader.Loader;
 import ca.octom8.data_ingester.Mapper.DataFileMapper;
-import ca.octom8.data_ingester.Model.Resource;
 import ca.octom8.data_ingester.Repository.Impl.DataFileRepository;
+import ca.octom8.data_ingester.Repository.Impl.ErrorRepository;
 import ca.octom8.data_ingester.Repository.Impl.ResourceRepository;
 import ca.octom8.data_ingester.Utilities.FileUtilities;
 
@@ -27,6 +30,16 @@ public class DataIngesterApplication implements CommandLineRunner
 	private static SeaoClient client = new SeaoClient();
 	
 	private static Loader loader = new Loader(client);
+	
+	private ApplicationConfig config = ApplicationConfig.getInstance();
+	
+	private DataSource dataSrc = DataSourceImpl.getInstance();
+	
+	private DataFileRepository dataRepo = new DataFileRepository(dataSrc.getConnection());
+	
+	private ResourceRepository resRepo = new ResourceRepository(dataSrc.getConnection());
+	
+	private ErrorRepository errRepo = new ErrorRepository(dataSrc.getConnection());
 
 	public static void main(String[] args)
 	{
@@ -36,44 +49,80 @@ public class DataIngesterApplication implements CommandLineRunner
 	@Override
 	public void run(String... args)
 	{
-		ApplicationConfig config = ApplicationConfig.getInstance();
-		DataSource dataSrc = DataSourceImpl.getInstance();
-		
-		DataFileRepository dataRepo = new DataFileRepository(dataSrc.getConnection());
-		ResourceRepository resRepo = new ResourceRepository();
-		
 		List<Resource> resources = loader.retriveFileList();
 		int loadSize = resources.size();
 		int success = 0;
 		int failure = 0;
+		int skipped = 0;
 		
 		for (int i = loadSize - 1; i >= 0 ; i--)
 		{
+			Integer id = trySaveResource(resources.get(i));
+			
+			if (id == null)
+			{
+				System.out.println(String.format("Skipped resource: %s", resources.get(i).getName()));
+				skipped += 1;
+				continue;
+			}
+			
 			try
 			{
 				System.out.println(String.format("Loading [%d]", i));
-				
-				DataFile data = mapDataFile(resources.get(i));
-				
-				if (!config.getVersion().equals(data.getVersion()))
-				{
-					throw new Exception(String.format("Invalid version: %s", data.getVersion()));
-				}
-				
-				resRepo.saveResource(dataSrc.getConnection(), resources.get(i));
-				dataRepo.save(data);
-				
+				processDataFile(resources.get(i), config.getVersion());
 				System.out.println(String.format("Loaded: %s", resources.get(i).getName()));
+				
 				success += 1;
 			}
 			catch (Exception e)
 			{
-				System.out.println(e.getMessage());
+				trySaveError(id, e);
 				failure += 1;
 				continue;
 			}
 		}
-		System.out.println(String.format("Success: %d/%d | Failures: %d / %d", success, failure, loadSize));
+		System.out.println(String.format("Success: %d | Failures: %d | Skipped: %d | Total: %d", success, failure, skipped, loadSize));
+	}
+	
+	private Integer trySaveResource(Resource resource)
+	{
+		try
+		{
+			return resRepo.saveResource(new Resource(
+				resource.getId(),
+				resource.getName(),
+				resource.getFormat()
+			));
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		return null;
+	}
+	
+	private void trySaveError(int id, Exception exceptionToSave)
+	{
+		try
+		{
+			errRepo.insert(new Error(id, exceptionToSave.getMessage()));
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+	}
+	
+	private void processDataFile(Resource resource, String version) throws InvalidVersionException
+	{
+		DataFile data = mapDataFile(resource);
+		
+		if (version.equals(data.getVersion()))
+		{
+			throw new InvalidVersionException(String.format("Version %s is not supported", data.getVersion()));
+		}
+		
+		dataRepo.save(data);
 	}
 	
 	private DataFile mapDataFile(Resource resource)

@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Item;
 
 public class ItemRepository
 {
-    public void insert(Connection conn, Item item) throws SQLException
+    private final Connection conn;
+
+    public ItemRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(Item item) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

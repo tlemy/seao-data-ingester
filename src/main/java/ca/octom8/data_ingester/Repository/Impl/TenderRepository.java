@@ -10,7 +10,14 @@ import ca.octom8.data_ingester.Dao.Tender;
 
 public class TenderRepository
 {
-    public int upsert(Connection conn, Tender tender) throws SQLException
+    private final Connection conn;
+
+    public TenderRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public int upsert(Tender tender) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

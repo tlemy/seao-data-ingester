@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Tag;
 
 public class TagRepository
 {
-    public void insert(Connection conn, Tag tag) throws SQLException
+    private final Connection conn;
+
+    public TagRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(Tag tag) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

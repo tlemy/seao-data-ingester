@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Address;
 
 public class AddressRepository
 {
-    public void insert(Connection conn, Address address) throws SQLException
+    private final Connection conn;
+
+    public AddressRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(Address address) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

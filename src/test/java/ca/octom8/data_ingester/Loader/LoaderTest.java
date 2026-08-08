@@ -10,9 +10,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import ca.octom8.data_ingester.Client.SeaoClient;
-import ca.octom8.data_ingester.Config.ApplicationConfig;
-import ca.octom8.data_ingester.Dto.Release;
-import ca.octom8.data_ingester.Model.Resource;
+import ca.octom8.data_ingester.Dao.Resource;
 
 public class LoaderTest
 {

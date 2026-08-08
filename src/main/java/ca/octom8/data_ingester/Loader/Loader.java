@@ -7,7 +7,7 @@ import org.jsoup.select.Elements;
 
 import ca.octom8.data_ingester.Client.SeaoClient;
 import ca.octom8.data_ingester.Config.ApplicationConfig;
-import ca.octom8.data_ingester.Model.Resource;
+import ca.octom8.data_ingester.Dao.Resource;
 
 import java.net.http.HttpResponse;
 import java.nio.file.Files;

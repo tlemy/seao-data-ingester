@@ -9,7 +9,14 @@ import ca.octom8.data_ingester.Dao.Supplier;
 
 public class SupplierRepository
 {
-    public void insert(Connection conn, Supplier supplier) throws SQLException
+    private final Connection conn;
+
+    public SupplierRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public void insert(Supplier supplier) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

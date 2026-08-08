@@ -11,7 +11,14 @@ import ca.octom8.data_ingester.Dao.Award;
 
 public class AwardRepository
 {
-    public int upsert(Connection conn, Award award) throws SQLException
+    private final Connection conn;
+
+    public AwardRepository(Connection conn)
+    {
+        this.conn = conn;
+    }
+
+    public int upsert(Award award) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 

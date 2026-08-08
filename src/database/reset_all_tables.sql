@@ -1,6 +1,7 @@
 TRUNCATE TABLE
     address,
     award,
+    error,
     contract,
     item,
     party,
