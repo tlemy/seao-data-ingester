@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
-import ca.octom8.data_ingester.Dao.Impl.Award;
+import ca.octom8.data_ingester.Dao.Award;
 
 public class AwardRepository
 {

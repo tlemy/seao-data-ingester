@@ -5,17 +5,17 @@ import java.sql.Date;
 import java.sql.SQLException;
 import java.util.List;
 
-import ca.octom8.data_ingester.Dao.Impl.Address;
-import ca.octom8.data_ingester.Dao.Impl.Award;
-import ca.octom8.data_ingester.Dao.Impl.Contract;
-import ca.octom8.data_ingester.Dao.Impl.Item;
-import ca.octom8.data_ingester.Dao.Impl.Party;
-import ca.octom8.data_ingester.Dao.Impl.ProcuringEntity;
-import ca.octom8.data_ingester.Dao.Impl.Release;
-import ca.octom8.data_ingester.Dao.Impl.Role;
-import ca.octom8.data_ingester.Dao.Impl.Supplier;
-import ca.octom8.data_ingester.Dao.Impl.Tag;
-import ca.octom8.data_ingester.Dao.Impl.Tender;
+import ca.octom8.data_ingester.Dao.Address;
+import ca.octom8.data_ingester.Dao.Award;
+import ca.octom8.data_ingester.Dao.Contract;
+import ca.octom8.data_ingester.Dao.Item;
+import ca.octom8.data_ingester.Dao.Party;
+import ca.octom8.data_ingester.Dao.ProcuringEntity;
+import ca.octom8.data_ingester.Dao.Release;
+import ca.octom8.data_ingester.Dao.Role;
+import ca.octom8.data_ingester.Dao.Supplier;
+import ca.octom8.data_ingester.Dao.Tag;
+import ca.octom8.data_ingester.Dao.Tender;
 import ca.octom8.data_ingester.Dto.DataFile;
 
 public class DataFileRepository

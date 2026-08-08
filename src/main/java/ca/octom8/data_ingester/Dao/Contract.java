@@ -1,10 +1,8 @@
-package ca.octom8.data_ingester.Dao.Impl;
+package ca.octom8.data_ingester.Dao;
 
 import java.sql.Date;
 
-import ca.octom8.data_ingester.Dao.Dao;
-
-public class Contract implements Dao
+public class Contract
 {
     private int releaseId;
 

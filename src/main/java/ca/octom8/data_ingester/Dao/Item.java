@@ -1,8 +1,6 @@
-package ca.octom8.data_ingester.Dao.Impl;
+package ca.octom8.data_ingester.Dao;
 
-import ca.octom8.data_ingester.Dao.Dao;
-
-public class Item implements Dao
+public class Item
 {
     private int tenderId;
 

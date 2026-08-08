@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
-import ca.octom8.data_ingester.Dao.Impl.Tender;
+import ca.octom8.data_ingester.Dao.Tender;
 
 public class TenderRepository
 {

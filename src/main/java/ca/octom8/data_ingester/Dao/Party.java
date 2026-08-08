@@ -1,8 +1,6 @@
-package ca.octom8.data_ingester.Dao.Impl;
+package ca.octom8.data_ingester.Dao;
 
-import ca.octom8.data_ingester.Dao.Dao;
-
-public class Party implements Dao
+public class Party
 {
     private int releaseId;
 

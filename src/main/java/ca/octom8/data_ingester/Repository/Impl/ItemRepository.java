@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
-import ca.octom8.data_ingester.Dao.Impl.Item;
+import ca.octom8.data_ingester.Dao.Item;
 
 public class ItemRepository
 {

@@ -54,6 +54,8 @@ public class ApplicationConfig
     private String sqlRoleInsert;
 
     private String sqlTagInsert;
+
+    private String sqlErrorInsert;
     
     private static ApplicationConfig instance = null;
     
@@ -90,6 +92,7 @@ public class ApplicationConfig
             sqlAddressInsert = props.getProperty("data.sql.address.insert");
             sqlRoleInsert = props.getProperty("data.sql.role.insert");
             sqlTagInsert = props.getProperty("data.sql.tag.insert");
+            sqlErrorInsert = props.getProperty("data.sql.error.insert");
     	}	
     	catch (Exception e)
     	{
@@ -229,5 +232,10 @@ public class ApplicationConfig
     public String getSqlTagInsert()
     {
         return sqlTagInsert;
+    }
+
+    public String getSqlErrorInsert()
+    {
+        return sqlErrorInsert;
     }
 }
