@@ -23,8 +23,6 @@ public class ApplicationConfig
 
     private String loaderFormatAttributeName;
     
-    private String version;
-    
     private String dbUrl;
 
     private String dbUser;
@@ -76,7 +74,6 @@ public class ApplicationConfig
             loaderIdAttributeName = props.getProperty("data.loader.attribute.id-name");
     		loaderUrlAttributeName = props.getProperty("data.loader.attribute.url-name");
     		loaderFormatAttributeName = props.getProperty("data.loader.attribute.format-name");
-    		version = props.getProperty("data.seao.version");
             dbUrl = props.getProperty("data.seao.db");
             dbUser = props.getProperty("data.seao.user");
             dbPass = props.getProperty("data.seao.pass");
@@ -153,11 +150,6 @@ public class ApplicationConfig
     {
         return loaderFormatAttributeName;
     }
-
-	public String getVersion()
-	{
-		return version;
-	}
 
     public String getDbUrl()
     {

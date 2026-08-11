@@ -1,5 +1,7 @@
 package ca.octom8.data_ingester.Dao;
 
+import java.nio.file.Path;
+
 public class Resource
 {
 	private int id;
@@ -9,6 +11,8 @@ public class Resource
     private String name;
 
     private String format;
+    
+	private Path path;
 
     public Resource(String seaoId, String name, String format)
     {
@@ -35,5 +39,15 @@ public class Resource
 	public int getId()
 	{
 		return id;
+	}
+	
+	public Path getPath()
+	{
+		return path;
+	}
+	
+	public void setPath(Path path)
+	{
+		this.path = path;
 	}
 }

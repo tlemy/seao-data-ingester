@@ -60,7 +60,7 @@ public class DataFileRepository
         this.tenRepo = new TenderRepository(connection);
 	}
 	
-    public void save(DataFile dataFile)
+    public void save(DataFile dataFile) throws SQLException
     {
         if (dataFile.getReleases() == null)
         {
@@ -77,7 +77,6 @@ public class DataFileRepository
             }
             catch (SQLException e)
             {
-                e.printStackTrace();
                 try
                 {
                     conn.rollback();
@@ -86,6 +85,7 @@ public class DataFileRepository
                 {
                     rollbackEx.printStackTrace();
                 }
+                throw e;
             }
             finally
             {

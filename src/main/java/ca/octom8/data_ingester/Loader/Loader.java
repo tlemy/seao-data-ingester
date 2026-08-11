@@ -55,7 +55,7 @@ public class Loader
     	
         try 
         {
-            Document doc = Jsoup.connect(String.format("%s/resource/%s", config.getLoaderSeaoUrl(), resource.getId())).get();
+            Document doc = Jsoup.connect(String.format("%s/resource/%s", config.getLoaderSeaoUrl(), resource.getSeaoId())).get();
             title = doc.getElementsByClass("page-heading").text();
             
             return doc;
