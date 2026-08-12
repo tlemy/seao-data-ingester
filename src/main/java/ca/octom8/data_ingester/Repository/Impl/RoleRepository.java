@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Role;
+import ca.octom8.data_ingester.Exception.RoleRepositoryException;
 
 public class RoleRepository
 {
@@ -25,6 +26,10 @@ public class RoleRepository
             stmt.setInt(1, role.getPartyId());
             stmt.setString(2, role.getTagName());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new RoleRepositoryException(e);
         }
     }
 }

@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Supplier;
+import ca.octom8.data_ingester.Exception.SupplierRepositoryException;
 
 public class SupplierRepository
 {
@@ -26,6 +27,10 @@ public class SupplierRepository
             stmt.setString(2, supplier.getSeaoName());
             stmt.setString(3, supplier.getSeaoId());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new SupplierRepositoryException(e);
         }
     }
 }

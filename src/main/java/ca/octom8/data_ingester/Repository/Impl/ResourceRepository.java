@@ -8,6 +8,7 @@ import java.sql.Statement;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Resource;
+import ca.octom8.data_ingester.Exception.ResourceRepositoryException;
 
 public class ResourceRepository
 {	
@@ -36,6 +37,10 @@ public class ResourceRepository
                     return rs.getInt(1);
                 }
             }
+		}
+		catch (SQLException e)
+		{
+			throw new ResourceRepositoryException(e);
 		}
 		return null;
 	}

@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.ProcuringEntity;
+import ca.octom8.data_ingester.Exception.ProcuringEntityRepositoryException;
 
 public class ProcuringEntityRepository
 {
@@ -26,6 +27,10 @@ public class ProcuringEntityRepository
             stmt.setString(2, procuringEntity.getSeaoName());
             stmt.setString(3, procuringEntity.getSeaoPartyId());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new ProcuringEntityRepositoryException(e);
         }
     }
 }

@@ -7,6 +7,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Tender;
+import ca.octom8.data_ingester.Exception.TenderRepositoryException;
 
 public class TenderRepository
 {
@@ -37,6 +38,10 @@ public class TenderRepository
                 rs.next();
                 return rs.getInt("id");
             }
+        }
+        catch (SQLException e)
+        {
+            throw new TenderRepositoryException(e);
         }
     }
 }

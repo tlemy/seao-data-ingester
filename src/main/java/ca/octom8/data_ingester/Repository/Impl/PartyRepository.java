@@ -7,6 +7,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Party;
+import ca.octom8.data_ingester.Exception.PartyRepositoryException;
 
 public class PartyRepository
 {
@@ -33,6 +34,10 @@ public class PartyRepository
                 rs.next();
                 return rs.getInt("id");
             }
+        }
+        catch (SQLException e)
+        {
+            throw new PartyRepositoryException(e);
         }
     }
 }

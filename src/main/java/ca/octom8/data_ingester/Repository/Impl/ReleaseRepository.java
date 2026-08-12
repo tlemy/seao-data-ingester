@@ -7,6 +7,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Release;
+import ca.octom8.data_ingester.Exception.ReleaseRepositoryException;
 
 public class ReleaseRepository
 {
@@ -32,6 +33,10 @@ public class ReleaseRepository
                 rs.next();
                 return rs.getInt("id");
             }
+        }
+        catch (SQLException e)
+        {
+            throw new ReleaseRepositoryException(e);
         }
     }
 }

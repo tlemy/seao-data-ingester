@@ -87,6 +87,18 @@ public class DataFileRepository
                 }
                 throw e;
             }
+            catch (RuntimeException e)
+            {
+                try
+                {
+                    conn.rollback();
+                }
+                catch (SQLException rollbackEx)
+                {
+                    rollbackEx.printStackTrace();
+                }
+                throw e;
+            }
             finally
             {
                 try

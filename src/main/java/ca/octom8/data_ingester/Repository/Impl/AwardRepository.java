@@ -8,6 +8,7 @@ import java.sql.Types;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Award;
+import ca.octom8.data_ingester.Exception.AwardRepositoryException;
 
 public class AwardRepository
 {
@@ -46,6 +47,10 @@ public class AwardRepository
                 rs.next();
                 return rs.getInt("id");
             }
+        }
+        catch (SQLException e)
+        {
+            throw new AwardRepositoryException(e);
         }
     }
 }

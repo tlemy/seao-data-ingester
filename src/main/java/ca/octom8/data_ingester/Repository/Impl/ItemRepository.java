@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Item;
+import ca.octom8.data_ingester.Exception.ItemRepositoryException;
 
 public class ItemRepository
 {
@@ -28,6 +29,10 @@ public class ItemRepository
             stmt.setString(4, item.getClassId());
             stmt.setString(5, item.getClassDesc());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new ItemRepositoryException(e);
         }
     }
 }

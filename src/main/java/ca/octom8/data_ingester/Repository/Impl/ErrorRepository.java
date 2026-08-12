@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Error;
+import ca.octom8.data_ingester.Exception.ErrorRepositoryException;
 
 public class ErrorRepository
 {
@@ -25,6 +26,10 @@ public class ErrorRepository
             stmt.setInt(1, error.getResourceId());
             stmt.setString(2, error.getErrorMessage());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new ErrorRepositoryException(e);
         }
     }
 }

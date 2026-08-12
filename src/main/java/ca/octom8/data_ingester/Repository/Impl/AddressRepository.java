@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Address;
+import ca.octom8.data_ingester.Exception.AddressRepositoryException;
 
 public class AddressRepository
 {
@@ -29,6 +30,10 @@ public class AddressRepository
             stmt.setString(5, address.getPostalCode());
             stmt.setString(6, address.getCountry());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new AddressRepositoryException(e);
         }
     }
 }

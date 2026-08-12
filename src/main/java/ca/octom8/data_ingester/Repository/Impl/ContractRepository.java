@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Contract;
+import ca.octom8.data_ingester.Exception.ContractRepositoryException;
 
 public class ContractRepository
 {
@@ -29,6 +30,10 @@ public class ContractRepository
             stmt.setInt(5, contract.getAmountCents());
             stmt.setString(6, contract.getCurrency());
             stmt.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new ContractRepositoryException(e);
         }
     }
 }
