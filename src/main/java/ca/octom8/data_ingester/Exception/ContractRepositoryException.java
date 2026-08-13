@@ -6,6 +6,6 @@ public class ContractRepositoryException extends RepositoryException
 
 	public ContractRepositoryException(Throwable cause)
 	{
-		super("ContractRepository", "upsert", cause);
+		super("ContractRepository", "save", cause);
 	}
 }

@@ -6,6 +6,6 @@ public class TenderRepositoryException extends RepositoryException
 
 	public TenderRepositoryException(Throwable cause)
 	{
-		super("TenderRepository", "upsert", cause);
+		super("TenderRepository", "save", cause);
 	}
 }

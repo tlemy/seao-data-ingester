@@ -6,6 +6,6 @@ public class ReleaseRepositoryException extends RepositoryException
 
 	public ReleaseRepositoryException(Throwable cause)
 	{
-		super("ReleaseRepository", "upsert", cause);
+		super("ReleaseRepository", "save", cause);
 	}
 }

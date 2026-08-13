@@ -6,6 +6,6 @@ public class AwardRepositoryException extends RepositoryException
 
 	public AwardRepositoryException(Throwable cause)
 	{
-		super("AwardRepository", "upsert", cause);
+		super("AwardRepository", "save", cause);
 	}
 }
