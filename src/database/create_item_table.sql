@@ -4,6 +4,6 @@ CREATE TABLE item (
     seaoId VARCHAR(16),
     seaoDescription VARCHAR(128),
     classId VARCHAR(16),
-    classDesc VARCHAR(64),
+    classDesc VARCHAR,
     FOREIGN KEY (tenderId) REFERENCES tender(id)
 )
