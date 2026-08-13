@@ -41,7 +41,8 @@ public class DataIngesterApplication implements CommandLineRunner
 		
 		if (mappedArgs.containsKey("id") && mappedArgs.containsKey("format"))
 		{
-			Resource resource = new Resource(mappedArgs.get("id"), null, mappedArgs.get("format"));
+			String resourceName = String.format("%s.%s", mappedArgs.get("id"), mappedArgs.get("format"));
+			Resource resource = new Resource(mappedArgs.get("id"), resourceName, mappedArgs.get("format"));
 			loadData(List.of(resource));
 		}
 		else
