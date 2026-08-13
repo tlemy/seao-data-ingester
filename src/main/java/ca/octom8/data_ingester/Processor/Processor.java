@@ -40,11 +40,46 @@ public class Processor
 	{
 		try
 		{
-			errRepo.insert(new Error(id, exceptionToSave.getMessage()));
+			errRepo.insert(new Error(id, buildErrorMessage(exceptionToSave)));
 		}
 		catch (Exception e)
 		{
 			e.printStackTrace();
 		}
+	}
+
+	private String buildErrorMessage(Exception exceptionToSave)
+	{
+		String message = exceptionToSave.getMessage();
+
+		if (exceptionToSave.getCause() == null)
+		{
+			return message;
+		}
+
+		String causeLine = firstLine(exceptionToSave.getCause().toString());
+
+		if (message == null || message.isBlank())
+		{
+			return causeLine;
+		}
+
+		return message + " | cause: " + causeLine;
+	}
+
+	private String firstLine(String value)
+	{
+		if (value == null)
+		{
+			return null;
+		}
+
+		int lineBreak = value.indexOf('\n');
+		if (lineBreak < 0)
+		{
+			lineBreak = value.indexOf('\r');
+		}
+
+		return lineBreak < 0 ? value : value.substring(0, lineBreak);
 	}
 }
