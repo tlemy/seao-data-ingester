@@ -18,11 +18,11 @@ public class TenderRepository
         this.conn = conn;
     }
 
-    public int upsert(Tender tender) throws SQLException
+    public int insert(Tender tender) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderUpsert()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderSave()))
         {
             stmt.setInt(1, tender.getReleaseId());
             stmt.setString(2, tender.getSeaoId());

@@ -115,7 +115,7 @@ public class DataFileRepository
 
     private void saveRelease(ca.octom8.data_ingester.Dto.Release dtoRelease) throws SQLException
     {
-        int releaseId = relRepo.upsert(new Release(
+        int releaseId = relRepo.insert(new Release(
             dtoRelease.getOcid(),
             dtoRelease.getSeaoId(),
             dtoRelease.getDatePublication()
@@ -139,7 +139,7 @@ public class DataFileRepository
             ? dtoTender.getTenderPeriod().getStartDate()
             : null;
 
-        int tenderId = tenRepo.upsert(new Tender(
+        int tenderId = tenRepo.insert(new Tender(
             releaseId,
             dtoTender.getSeaoId(),
             dtoTender.getTitle(),
@@ -193,7 +193,7 @@ public class DataFileRepository
             Integer totalAmountCents = value != null ? value.getTotalAmount() : null;
             String currency = value != null ? value.getCurrency() : null;
 
-            int awardId = awardRepo.upsert(new Award(
+            int awardId = awardRepo.insert(new Award(
                 releaseId,
                 dtoAward.getSeaoId(),
                 dtoAward.getSeaoStatus(),
@@ -230,7 +230,7 @@ public class DataFileRepository
             int amountCents = value != null ? value.getAmount() : 0;
             String currency = value != null ? value.getCurrency() : null;
 
-            contrRepo.upsert(new Contract(
+            contrRepo.insert(new Contract(
                 releaseId,
                 dtoContract.getAwardId(),
                 dtoContract.getSeaoId(),

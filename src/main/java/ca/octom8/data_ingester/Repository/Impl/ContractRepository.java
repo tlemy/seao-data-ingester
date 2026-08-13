@@ -17,11 +17,11 @@ public class ContractRepository
         this.conn = conn;
     }
 
-    public void upsert(Contract contract) throws SQLException
+    public void insert(Contract contract) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlContractUpsert()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlContractSave()))
         {
             stmt.setInt(1, contract.getReleaseId());
             stmt.setString(2, contract.getAwardId());

@@ -18,11 +18,11 @@ public class ReleaseRepository
         this.conn = conn;
     }
 
-    public int upsert(Release release) throws SQLException
+    public int insert(Release release) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseUpsert()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseSave()))
         {
             stmt.setString(1, release.getOcid());
             stmt.setString(2, release.getSeaoId());

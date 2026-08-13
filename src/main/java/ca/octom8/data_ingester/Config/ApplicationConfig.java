@@ -31,19 +31,19 @@ public class ApplicationConfig
 
     private String sqlResourceInsert;
 
-    private String sqlReleaseUpsert;
+    private String sqlReleaseSave;
 
-    private String sqlTenderUpsert;
+    private String sqlTenderSave;
 
     private String sqlItemInsert;
 
     private String sqlProcuringEntityInsert;
 
-    private String sqlAwardUpsert;
+    private String sqlAwardSave;
 
     private String sqlSupplierInsert;
 
-    private String sqlContractUpsert;
+    private String sqlContractSave;
 
     private String sqlPartyInsert;
 
@@ -78,13 +78,13 @@ public class ApplicationConfig
             dbUser = props.getProperty("data.seao.user");
             dbPass = props.getProperty("data.seao.pass");
             sqlResourceInsert = props.getProperty("data.sql.resource.insert");
-            sqlReleaseUpsert = props.getProperty("data.sql.release.upsert");
-            sqlTenderUpsert = props.getProperty("data.sql.tender.upsert");
+            sqlReleaseSave = props.getProperty("data.sql.release.save");
+            sqlTenderSave = props.getProperty("data.sql.tender.save");
             sqlItemInsert = props.getProperty("data.sql.item.insert");
             sqlProcuringEntityInsert = props.getProperty("data.sql.procuringEntity.insert");
-            sqlAwardUpsert = props.getProperty("data.sql.award.upsert");
+            sqlAwardSave = props.getProperty("data.sql.award.save");
             sqlSupplierInsert = props.getProperty("data.sql.supplier.insert");
-            sqlContractUpsert = props.getProperty("data.sql.contract.upsert");
+            sqlContractSave = props.getProperty("data.sql.contract.save");
             sqlPartyInsert = props.getProperty("data.sql.party.insert");
             sqlAddressInsert = props.getProperty("data.sql.address.insert");
             sqlRoleInsert = props.getProperty("data.sql.role.insert");
@@ -171,14 +171,14 @@ public class ApplicationConfig
         return sqlResourceInsert;
     }
 
-    public String getSqlReleaseUpsert()
+    public String getSqlReleaseSave()
     {
-        return sqlReleaseUpsert;
+        return sqlReleaseSave;
     }
 
-    public String getSqlTenderUpsert()
+    public String getSqlTenderSave()
     {
-        return sqlTenderUpsert;
+        return sqlTenderSave;
     }
 
     public String getSqlItemInsert()
@@ -191,9 +191,9 @@ public class ApplicationConfig
         return sqlProcuringEntityInsert;
     }
 
-    public String getSqlAwardUpsert()
+    public String getSqlAwardSave()
     {
-        return sqlAwardUpsert;
+        return sqlAwardSave;
     }
 
     public String getSqlSupplierInsert()
@@ -201,9 +201,9 @@ public class ApplicationConfig
         return sqlSupplierInsert;
     }
 
-    public String getSqlContractUpsert()
+    public String getSqlContractSave()
     {
-        return sqlContractUpsert;
+        return sqlContractSave;
     }
 
     public String getSqlPartyInsert()

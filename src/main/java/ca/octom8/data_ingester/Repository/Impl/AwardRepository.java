@@ -19,11 +19,11 @@ public class AwardRepository
         this.conn = conn;
     }
 
-    public int upsert(Award award) throws SQLException
+    public int insert(Award award) throws SQLException
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAwardUpsert()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAwardSave()))
         {
             stmt.setInt(1, award.getReleaseId());
             stmt.setString(2, award.getSeaoId());
