@@ -8,7 +8,7 @@
 		<version>4.1.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>ca.octom8</groupId>
+	<groupId>ca.seao</groupId>
 	<artifactId>data-ingester</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
@@ -86,7 +86,7 @@
 							<!-- <addClasspath>true</addClasspath>
 							<classpathPrefix>libs/</classpathPrefix> -->
 							<mainClass>
-								ca.octom8.data_ingester.DataIngesterApplication
+								ca.seao.data_ingester.DataIngesterApplication
 							</mainClass>
 						</manifest>
 					</archive>
