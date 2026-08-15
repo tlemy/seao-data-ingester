@@ -23,7 +23,7 @@ public class AwardRepository
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAwardSave()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAwardInsert()))
         {
             stmt.setInt(1, award.getReleaseId());
             stmt.setString(2, award.getSeaoId());

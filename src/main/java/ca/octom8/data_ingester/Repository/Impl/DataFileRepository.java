@@ -60,7 +60,7 @@ public class DataFileRepository
         this.tenRepo = new TenderRepository(connection);
 	}
 	
-    public void save(DataFile dataFile) throws SQLException
+    public void insert(DataFile dataFile) throws SQLException
     {
         if (dataFile.getReleases() == null)
         {
@@ -72,7 +72,7 @@ public class DataFileRepository
             try
             {
                 conn.setAutoCommit(false);
-                saveRelease(dtoRelease);
+                insertRelease(dtoRelease);
                 conn.commit();
             }
             catch (SQLException e)
@@ -113,7 +113,7 @@ public class DataFileRepository
         }
     }
 
-    private void saveRelease(ca.octom8.data_ingester.Dto.Release dtoRelease) throws SQLException
+    private void insertRelease(ca.octom8.data_ingester.Dto.Release dtoRelease) throws SQLException
     {
         int releaseId = relRepo.insert(new Release(
             dtoRelease.getOcid(),
@@ -121,14 +121,14 @@ public class DataFileRepository
             dtoRelease.getDatePublication()
         ));
 
-        saveTender(dtoRelease.getTender(), releaseId);
-        saveAwards(dtoRelease.getAwards(), releaseId);
-        saveContracts(dtoRelease.getContracts(), releaseId);
-        saveParties(dtoRelease.getParties(), releaseId);
-        saveTags(dtoRelease.getTags(), releaseId);
+        insertTender(dtoRelease.getTender(), releaseId);
+        insertAwards(dtoRelease.getAwards(), releaseId);
+        insertContracts(dtoRelease.getContracts(), releaseId);
+        insertParties(dtoRelease.getParties(), releaseId);
+        insertTags(dtoRelease.getTags(), releaseId);
     }
 
-    private void saveTender(ca.octom8.data_ingester.Dto.Tender dtoTender, int releaseId) throws SQLException
+    private void insertTender(ca.octom8.data_ingester.Dto.Tender dtoTender, int releaseId) throws SQLException
     {
         if (dtoTender == null)
         {
@@ -179,7 +179,7 @@ public class DataFileRepository
         }
     }
 
-    private void saveAwards(List<ca.octom8.data_ingester.Dto.Award> dtoAwards, int releaseId) throws SQLException
+    private void insertAwards(List<ca.octom8.data_ingester.Dto.Award> dtoAwards, int releaseId) throws SQLException
     {
         if (dtoAwards == null)
         {
@@ -217,7 +217,7 @@ public class DataFileRepository
         }
     }
 
-    private void saveContracts(List<ca.octom8.data_ingester.Dto.Contract> dtoContracts, int releaseId) throws SQLException
+    private void insertContracts(List<ca.octom8.data_ingester.Dto.Contract> dtoContracts, int releaseId) throws SQLException
     {
         if (dtoContracts == null)
         {
@@ -241,7 +241,7 @@ public class DataFileRepository
         }
     }
 
-    private void saveParties(List<ca.octom8.data_ingester.Dto.Party> dtoParties, int releaseId) throws SQLException
+    private void insertParties(List<ca.octom8.data_ingester.Dto.Party> dtoParties, int releaseId) throws SQLException
     {
         if (dtoParties == null)
         {
@@ -289,7 +289,7 @@ public class DataFileRepository
         }
     }
 
-    private void saveTags(List<String> dtoTags, int releaseId) throws SQLException
+    private void insertTags(List<String> dtoTags, int releaseId) throws SQLException
     {
         if (dtoTags == null)
         {

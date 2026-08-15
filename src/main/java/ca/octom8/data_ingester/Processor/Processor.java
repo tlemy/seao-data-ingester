@@ -19,11 +19,11 @@ public class Processor
 		errRepo = new ErrorRepository(conn);
 	}
 	
-	public Integer trySaveResource(Resource resource)
+	public Integer tryInsertResource(Resource resource)
 	{
 		try
 		{
-			return resRepo.saveResource(new Resource(
+			return resRepo.insert(new Resource(
 				resource.getSeaoId(),
 				resource.getName(),
 				resource.getFormat()
@@ -36,7 +36,7 @@ public class Processor
 		return null;
 	}
 	
-	protected void trySaveError(int id, Exception exceptionToSave)
+	protected void tryInsertError(int id, Exception exceptionToSave)
 	{
 		try
 		{

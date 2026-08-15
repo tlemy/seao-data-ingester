@@ -47,7 +47,7 @@ public class DataIngesterApplication implements CommandLineRunner
 		}
 		else
 		{
-			loadData(loader.retriveFileList());
+			loadData(loader.retrieveFileList());
 		}
 	}
 	
@@ -71,7 +71,7 @@ public class DataIngesterApplication implements CommandLineRunner
 		for (int i = loadSize - 1; i >= 0 ; i--)
 		{
 			Resource res = resources.get(i);
-			Integer id = jsonProcessor_v1_1.trySaveResource(res);
+			Integer id = jsonProcessor_v1_1.tryInsertResource(res);
 			
 			downloadResource(res);
 			

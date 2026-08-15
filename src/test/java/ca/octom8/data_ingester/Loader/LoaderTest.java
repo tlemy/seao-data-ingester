@@ -36,7 +36,7 @@ public class LoaderTest
         SeaoClient client = new SeaoClient();
     	loader = new Loader(client);
     	resource = new Resource(ID, NAME, FORMAT);
-    	list = loader.retriveFileList();;
+        list = loader.retrieveFileList();;
         downloadLink = loader.retrieveResourceContentDownloadLink(resource);
     }
     

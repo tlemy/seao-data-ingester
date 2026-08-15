@@ -76,7 +76,7 @@ public class Loader
         return list.get(0).attribute(config.getLoaderUrlAttributeName()).getValue();
     }
     
-    public List<Resource> retriveFileList()
+    public List<Resource> retrieveFileList()
     {
     	ApplicationConfig config = ApplicationConfig.getInstance();
         Document doc = loadListPage();

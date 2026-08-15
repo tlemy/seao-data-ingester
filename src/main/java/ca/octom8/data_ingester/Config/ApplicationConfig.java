@@ -31,19 +31,19 @@ public class ApplicationConfig
 
     private String sqlResourceInsert;
 
-    private String sqlReleaseSave;
+    private String sqlReleaseInsert;
 
-    private String sqlTenderSave;
+    private String sqlTenderInsert;
 
     private String sqlItemInsert;
 
     private String sqlProcuringEntityInsert;
 
-    private String sqlAwardSave;
+    private String sqlAwardInsert;
 
     private String sqlSupplierInsert;
 
-    private String sqlContractSave;
+    private String sqlContractInsert;
 
     private String sqlPartyInsert;
 
@@ -54,6 +54,8 @@ public class ApplicationConfig
     private String sqlTagInsert;
 
     private String sqlErrorInsert;
+    
+    private String sqlResourceSelect;
     
     private static ApplicationConfig instance = null;
     
@@ -78,18 +80,19 @@ public class ApplicationConfig
             dbUser = props.getProperty("data.seao.user");
             dbPass = props.getProperty("data.seao.pass");
             sqlResourceInsert = props.getProperty("data.sql.resource.insert");
-            sqlReleaseSave = props.getProperty("data.sql.release.save");
-            sqlTenderSave = props.getProperty("data.sql.tender.save");
+            sqlReleaseInsert = props.getProperty("data.sql.release.insert");
+            sqlTenderInsert = props.getProperty("data.sql.tender.insert");
             sqlItemInsert = props.getProperty("data.sql.item.insert");
             sqlProcuringEntityInsert = props.getProperty("data.sql.procuringEntity.insert");
-            sqlAwardSave = props.getProperty("data.sql.award.save");
+            sqlAwardInsert = props.getProperty("data.sql.award.insert");
             sqlSupplierInsert = props.getProperty("data.sql.supplier.insert");
-            sqlContractSave = props.getProperty("data.sql.contract.save");
+            sqlContractInsert = props.getProperty("data.sql.contract.insert");
             sqlPartyInsert = props.getProperty("data.sql.party.insert");
             sqlAddressInsert = props.getProperty("data.sql.address.insert");
             sqlRoleInsert = props.getProperty("data.sql.role.insert");
             sqlTagInsert = props.getProperty("data.sql.tag.insert");
             sqlErrorInsert = props.getProperty("data.sql.error.insert");
+            sqlResourceSelect = props.getProperty("data.sql.resource.select");
     	}	
     	catch (Exception e)
     	{
@@ -171,14 +174,14 @@ public class ApplicationConfig
         return sqlResourceInsert;
     }
 
-    public String getSqlReleaseSave()
+    public String getSqlReleaseInsert()
     {
-        return sqlReleaseSave;
+        return sqlReleaseInsert;
     }
 
-    public String getSqlTenderSave()
+    public String getSqlTenderInsert()
     {
-        return sqlTenderSave;
+        return sqlTenderInsert;
     }
 
     public String getSqlItemInsert()
@@ -191,9 +194,9 @@ public class ApplicationConfig
         return sqlProcuringEntityInsert;
     }
 
-    public String getSqlAwardSave()
+    public String getSqlAwardInsert()
     {
-        return sqlAwardSave;
+        return sqlAwardInsert;
     }
 
     public String getSqlSupplierInsert()
@@ -201,9 +204,9 @@ public class ApplicationConfig
         return sqlSupplierInsert;
     }
 
-    public String getSqlContractSave()
+    public String getSqlContractInsert()
     {
-        return sqlContractSave;
+        return sqlContractInsert;
     }
 
     public String getSqlPartyInsert()
@@ -229,5 +232,10 @@ public class ApplicationConfig
     public String getSqlErrorInsert()
     {
         return sqlErrorInsert;
+    }
+    
+    public String getSqlResourceSelect()
+    {
+    	return sqlResourceSelect;
     }
 }

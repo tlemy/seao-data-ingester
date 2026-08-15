@@ -36,7 +36,7 @@ public class JsonProcessor_v1_1 extends Processor
 		}
 		catch (Exception e)
 		{
-			trySaveError(resourceId, e);
+			tryInsertError(resourceId, e);
 			return -1;
 		}
 	}
@@ -55,7 +55,7 @@ public class JsonProcessor_v1_1 extends Processor
 			throw new InvalidVersionException(String.format("Version %s is not supported", data.getVersion()));
 		}
 		
-		dataRepo.save(data);
+		dataRepo.insert(data);
 	}
 	
 	private DataFile mapDataFile(Path path)

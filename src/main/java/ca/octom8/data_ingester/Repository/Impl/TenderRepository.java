@@ -22,7 +22,7 @@ public class TenderRepository
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderSave()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderInsert()))
         {
             stmt.setInt(1, tender.getReleaseId());
             stmt.setString(2, tender.getSeaoId());

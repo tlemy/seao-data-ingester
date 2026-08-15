@@ -21,7 +21,7 @@ public class ContractRepository
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlContractSave()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlContractInsert()))
         {
             stmt.setInt(1, contract.getReleaseId());
             stmt.setString(2, contract.getAwardId());

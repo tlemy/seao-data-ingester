@@ -30,7 +30,7 @@ public class SupplierRepository
         }
         catch (SQLException e)
         {
-            throw new SupplierRepositoryException(e);
+        	throw new SupplierRepositoryException(e);
         }
     }
 }

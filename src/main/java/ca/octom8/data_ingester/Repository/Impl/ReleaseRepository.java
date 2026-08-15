@@ -22,7 +22,7 @@ public class ReleaseRepository
     {
         ApplicationConfig config = ApplicationConfig.getInstance();
 
-        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseSave()))
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseInsert()))
         {
             stmt.setString(1, release.getOcid());
             stmt.setString(2, release.getSeaoId());
