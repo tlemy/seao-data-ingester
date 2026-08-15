@@ -66,7 +66,11 @@ public class DataIngesterApplication implements CommandLineRunner
 	
 	private void loadData(List<Resource> resources)
 	{
+		int initLoadSize = resources.size();
+		resources = jsonProcessor_v1_1.filterAlreadyInsertedResources(resources);
 		int loadSize = resources.size();
+		
+		System.out.println(String.format("Ignored resources: %d\nProcessing: %d", initLoadSize - loadSize, loadSize));
 		
 		for (int i = loadSize - 1; i >= 0 ; i--)
 		{
@@ -83,7 +87,7 @@ public class DataIngesterApplication implements CommandLineRunner
 			}
 			else
 			{
-				System.out.println(String.format("Skipped: %s", res.getName()));
+				System.out.println(String.format("Error: %s", res.getName()));
 			}
 			
 			deleteResource(res);

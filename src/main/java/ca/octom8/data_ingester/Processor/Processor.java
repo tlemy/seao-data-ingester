@@ -1,6 +1,9 @@
 package ca.octom8.data_ingester.Processor;
 
 import java.sql.Connection;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import ca.octom8.data_ingester.Dao.Error;
 import ca.octom8.data_ingester.Dao.Resource;
@@ -46,6 +49,15 @@ public class Processor
 		{
 			e.printStackTrace();
 		}
+	}
+	
+	public List<Resource> filterAlreadyInsertedResources(List<Resource> incoming)
+	{
+		Map<String, String> processed = resRepo.selectAllResourceNames();
+		
+		return incoming.stream()
+				.filter(r -> processed.get(r.getName()) == null)
+				.collect(Collectors.toList());
 	}
 
 	private String buildErrorMessage(Exception exceptionToSave)

@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import ca.octom8.data_ingester.Dao.Address;
 import ca.octom8.data_ingester.Dao.Award;
@@ -67,7 +69,14 @@ public class DataFileRepository
             return;
         }
 
-        for (ca.octom8.data_ingester.Dto.Release dtoRelease : dataFile.getReleases())
+        List<ca.octom8.data_ingester.Dto.Release> releases = dataFile.getReleases();
+        int initSize = releases.size();
+        releases = filterAlreadyInsertedReleases(releases);
+        int size = releases.size();
+        
+        System.out.println(String.format("Ignored releases: %d\nProcessing: %d", initSize - size, size));
+        
+        for (ca.octom8.data_ingester.Dto.Release dtoRelease : releases)
         {
             try
             {
@@ -301,4 +310,13 @@ public class DataFileRepository
             tagRepo.insert(new Tag(releaseId, tagName));
         }
     }
+    
+    public List<ca.octom8.data_ingester.Dto.Release> filterAlreadyInsertedReleases(List<ca.octom8.data_ingester.Dto.Release> incoming)
+	{
+		Map<String, String> processed = relRepo.selectAllReleaseNames();
+		
+		return incoming.stream()
+				.filter(r -> processed.get(r.getOcid()) == null)
+				.collect(Collectors.toList());
+	}
 }
