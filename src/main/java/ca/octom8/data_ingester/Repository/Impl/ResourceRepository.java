@@ -5,6 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.HashMap;
+import java.util.Map;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Resource;
@@ -19,7 +21,7 @@ public class ResourceRepository
 		this.conn = conn;
 	}
 
-	public Integer saveResource(Resource resource) throws SQLException
+	public Integer insert(Resource resource) throws SQLException
 	{
 		ApplicationConfig config = ApplicationConfig.getInstance();
 		
@@ -43,5 +45,27 @@ public class ResourceRepository
 			throw new ResourceRepositoryException(e);
 		}
 		return null;
+	}
+	
+	public Map<String, String> selectAllResourceNames()
+	{
+		ApplicationConfig config = ApplicationConfig.getInstance();
+		Map<String, String> map = new HashMap<>();
+		
+		try (PreparedStatement stmt = conn.prepareStatement(config.getSqlResourceSelect())) // TODO: change to select resource names
+		{
+			try (ResultSet rs = stmt.executeQuery())
+			{
+				while (rs.next())
+				{
+					map.put(rs.getString("seaofilename"), "");
+				}
+			}
+		}
+		catch (SQLException e)
+		{
+			throw new ResourceRepositoryException(e);
+		}
+		return map;
 	}
 }

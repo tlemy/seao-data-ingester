@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
 
 import ca.octom8.data_ingester.Config.ApplicationConfig;
 import ca.octom8.data_ingester.Dao.Release;
@@ -38,5 +40,27 @@ public class ReleaseRepository
         {
             throw new ReleaseRepositoryException(e);
         }
+    }
+
+    public Map<String, String> selectAllReleaseNames()
+    {
+        ApplicationConfig config = ApplicationConfig.getInstance();
+        Map<String, String> map = new HashMap<>();
+
+        try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseSelect()))
+        {
+            try (ResultSet rs = stmt.executeQuery())
+            {
+                while (rs.next())
+                {
+                    map.put(rs.getString("ocid"), "");
+                }
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new ReleaseRepositoryException(e);
+        }
+        return map;
     }
 }
