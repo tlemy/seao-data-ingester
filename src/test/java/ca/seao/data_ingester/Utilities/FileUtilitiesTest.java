@@ -1,6 +1,7 @@
 package ca.seao.data_ingester.Utilities;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
@@ -17,5 +18,13 @@ public class FileUtilitiesTest
 	
 		assertTrue(json.startsWith("{"));
 		assertTrue(json.endsWith("}"));
+	}
+
+	@Test
+	public void whenObtainContentFromMissingFile_returnsEmptyString()
+	{
+		String content = FileUtilities.obtainContentFromFile("src/test/resources/missing-file.json");
+
+		assertEquals("", content);
 	}
 }
