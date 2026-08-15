@@ -56,6 +56,8 @@ public class ApplicationConfig
     private String sqlErrorInsert;
     
     private String sqlResourceSelect;
+
+    private String sqlReleaseSelect;
     
     private static ApplicationConfig instance = null;
     
@@ -81,6 +83,7 @@ public class ApplicationConfig
             dbPass = props.getProperty("data.seao.pass");
             sqlResourceInsert = props.getProperty("data.sql.resource.insert");
             sqlReleaseInsert = props.getProperty("data.sql.release.insert");
+            sqlReleaseSelect = props.getProperty("data.sql.release.select");
             sqlTenderInsert = props.getProperty("data.sql.tender.insert");
             sqlItemInsert = props.getProperty("data.sql.item.insert");
             sqlProcuringEntityInsert = props.getProperty("data.sql.procuringEntity.insert");
@@ -177,6 +180,11 @@ public class ApplicationConfig
     public String getSqlReleaseInsert()
     {
         return sqlReleaseInsert;
+    }
+
+    public String getSqlReleaseSelect()
+    {
+        return sqlReleaseSelect;
     }
 
     public String getSqlTenderInsert()

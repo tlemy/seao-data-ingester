@@ -23,5 +23,11 @@ public class ApplicationConfigTest
     public void whenGetSeaoUrl_urlNotNull()
     {
         assertTrue(config.getLoaderSeaoUrl().startsWith(SEAO_URL));
-    }    
+    }
+
+    @Test
+    public void whenGetReleaseSelectQuery_queryNotNull()
+    {
+        assertTrue(config.getSqlReleaseSelect().toLowerCase().startsWith("select"));
+    }
 }
