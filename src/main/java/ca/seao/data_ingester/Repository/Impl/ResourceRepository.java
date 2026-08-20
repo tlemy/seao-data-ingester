@@ -58,7 +58,7 @@ public class ResourceRepository
 			{
 				while (rs.next())
 				{
-					map.put(rs.getString("seaofilename"), "");
+					map.put(rs.getString("seao_filename"), "");
 				}
 			}
 		}

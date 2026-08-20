@@ -70,11 +70,11 @@ public class DataFileRepository
         }
 
         List<ca.seao.data_ingester.Dto.Release> releases = dataFile.getReleases();
-        int initSize = releases.size();
-        releases = filterAlreadyInsertedReleases(releases);
-        int size = releases.size();
         
-        System.out.println(String.format("Ignored releases: %d\nProcessing: %d", initSize - size, size));
+        // int initSize = releases.size();
+        // releases = filterAlreadyInsertedReleases(releases);
+        // int size = releases.size();
+        // System.out.println(String.format("Releases already inserted: %d\nReleases to process: %d", initSize - size, size));
         
         for (ca.seao.data_ingester.Dto.Release dtoRelease : releases)
         {
@@ -311,12 +311,12 @@ public class DataFileRepository
         }
     }
     
-    public List<ca.seao.data_ingester.Dto.Release> filterAlreadyInsertedReleases(List<ca.seao.data_ingester.Dto.Release> incoming)
-	{
-		Map<String, String> processed = relRepo.selectAllReleaseNames();
+    // public List<ca.seao.data_ingester.Dto.Release> filterAlreadyInsertedReleases(List<ca.seao.data_ingester.Dto.Release> incoming)
+	// {
+	// 	Map<String, String> processed = relRepo.selectAllReleaseNames();
 		
-		return incoming.stream()
-				.filter(r -> processed.get(r.getOcid()) == null)
-				.collect(Collectors.toList());
-	}
+	// 	return incoming.stream()
+	// 			.filter(r -> processed.get(r.getOcid()) == null)
+	// 			.collect(Collectors.toList());
+	// }
 }
