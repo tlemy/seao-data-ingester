@@ -70,7 +70,7 @@ public class DataIngesterApplication implements CommandLineRunner
 		resources = jsonProcessor_v1_1.filterAlreadyInsertedResources(resources);
 		int loadSize = resources.size();
 		
-		System.out.println(String.format("Ignored resources: %d\nProcessing: %d", initLoadSize - loadSize, loadSize));
+		System.out.println(String.format("Resources already processed: %d\nResources to process: %d", initLoadSize - loadSize, loadSize));
 		
 		for (int i = loadSize - 1; i >= 0 ; i--)
 		{
@@ -79,7 +79,7 @@ public class DataIngesterApplication implements CommandLineRunner
 			
 			downloadResource(res);
 			
-			System.out.println(String.format("Loading [%d]", i));
+			System.out.println(String.format("\nLoading [%d]", i));
 			
 			if (0 == jsonProcessor_v1_1.tryProcessDataFile(res, id))
 			{
