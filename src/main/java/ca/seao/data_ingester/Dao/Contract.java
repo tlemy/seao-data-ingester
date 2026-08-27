@@ -12,11 +12,11 @@ public class Contract
 
     private Date endDate;
 
-    private int amountCents;
+    private Long amountCents;
 
     private String currency;
 
-    public Contract(int releaseId, String awardId, String seaoId, Date endDate, int amountCents, String currency)
+    public Contract(int releaseId, String awardId, String seaoId, Date endDate, Long amountCents, String currency)
     {
         this.releaseId = releaseId;
         this.awardId = awardId;
@@ -46,7 +46,7 @@ public class Contract
         return endDate;
     }
 
-    public int getAmountCents()
+    public Long getAmountCents()
     {
         return amountCents;
     }

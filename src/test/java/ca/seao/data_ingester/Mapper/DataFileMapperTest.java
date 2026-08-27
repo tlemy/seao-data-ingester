@@ -152,7 +152,6 @@ public class DataFileMapperTest
 		assertEquals("active", award.getSeaoStatus());
 		assertEquals(Date.valueOf("2024-09-18"), award.getStartDate());
 		assertEquals(4096701, award.getValue().getAmount());
-		assertEquals(8193402, award.getValue().getTotalAmount());
 		assertEquals("CAD", award.getValue().getCurrency());
 		assertEquals(1, award.getSuppliers().size());
 		assertEquals("RESIDENCE LAFLEUR INC.", award.getSuppliers().get(0).getSeaoName());

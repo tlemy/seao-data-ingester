@@ -5,10 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class Value
 {
     @JsonProperty("amount")
-	private int amount;
-
-    @JsonProperty("totalAmount")
-    private Integer totalAmount;
+	private Long amount;
 
     @JsonProperty("currency")
     private String currency;
@@ -17,14 +14,9 @@ public class Value
     {
     }
 
-    public int getAmount()
+    public Long getAmount()
     {
         return amount;
-    }
-
-    public Integer getTotalAmount()
-    {
-        return totalAmount;
     }
 
     public String getCurrency()
@@ -34,12 +26,7 @@ public class Value
     
     public void setAmount(float amount)
     {
-		this.amount = (int) (amount * 100); // to get cents
-	}
-
-	public void setTotalAmount(float totalAmount)
-	{
-		this.totalAmount = (int) (totalAmount * 100);
+		this.amount = Long.valueOf((int) (amount * 100)); // to get cents
 	}
 
 	public void setCurrency(String currency)

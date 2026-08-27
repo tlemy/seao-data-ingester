@@ -27,7 +27,7 @@ public class ContractRepository
             stmt.setString(2, contract.getAwardId());
             stmt.setString(3, contract.getSeaoId());
             stmt.setDate(4, contract.getEndDate());
-            stmt.setInt(5, contract.getAmountCents());
+            stmt.setLong(5, contract.getAmountCents());
             stmt.setString(6, contract.getCurrency());
             stmt.executeUpdate();
         }

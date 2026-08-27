@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Types;
 
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Award;
@@ -29,18 +28,8 @@ public class AwardRepository
             stmt.setString(2, award.getSeaoId());
             stmt.setString(3, award.getSeaoStatus());
             stmt.setDate(4, award.getStartDate());
-            stmt.setInt(5, award.getAmountCents());
-
-            if (award.getTotalAmountCents() != null)
-            {
-                stmt.setInt(6, award.getTotalAmountCents());
-            }
-            else
-            {
-                stmt.setNull(6, Types.INTEGER);
-            }
-
-            stmt.setString(7, award.getCurrency());
+            stmt.setLong(5, award.getAmountCents());
+            stmt.setString(6, award.getCurrency());
 
             try (ResultSet rs = stmt.executeQuery())
             {

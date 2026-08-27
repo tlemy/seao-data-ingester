@@ -4,8 +4,6 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 import ca.seao.data_ingester.Dao.Address;
 import ca.seao.data_ingester.Dao.Award;
@@ -198,8 +196,7 @@ public class DataFileRepository
         for (ca.seao.data_ingester.Dto.Award dtoAward : dtoAwards)
         {
             ca.seao.data_ingester.Dto.Value value = dtoAward.getValue();
-            int amountCents = value != null ? value.getAmount() : 0;
-            Integer totalAmountCents = value != null ? value.getTotalAmount() : null;
+            Long amountCents = (long) (value != null ? value.getAmount() : 0);
             String currency = value != null ? value.getCurrency() : null;
 
             int awardId = awardRepo.insert(new Award(
@@ -208,7 +205,6 @@ public class DataFileRepository
                 dtoAward.getSeaoStatus(),
                 dtoAward.getStartDate(),
                 amountCents,
-                totalAmountCents,
                 currency
             ));
 
@@ -236,7 +232,7 @@ public class DataFileRepository
         for (ca.seao.data_ingester.Dto.Contract dtoContract : dtoContracts)
         {
             ca.seao.data_ingester.Dto.Value value = dtoContract.getValue();
-            int amountCents = value != null ? value.getAmount() : 0;
+            Long amountCents = value != null ? value.getAmount() : Long.valueOf(0);
             String currency = value != null ? value.getCurrency() : null;
 
             contrRepo.insert(new Contract(
