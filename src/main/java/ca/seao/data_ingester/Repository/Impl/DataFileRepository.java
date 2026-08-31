@@ -195,16 +195,22 @@ public class DataFileRepository
 
         for (ca.seao.data_ingester.Dto.Award dtoAward : dtoAwards)
         {
-            ca.seao.data_ingester.Dto.Value value = dtoAward.getValue();
-            Long amountCents = (long) (value != null ? value.getAmount() : 0);
+            ca.seao.data_ingester.Dto.AmountValue value = dtoAward.getValue();
+            
             String currency = value != null ? value.getCurrency() : null;
-
+            Long amount = Long.valueOf(0);
+            
+            if (value != null && value.getAmount() != null)
+            {
+            	amount = value.getAmount().longValue();
+            }
+            
             int awardId = awardRepo.insert(new Award(
                 releaseId,
                 dtoAward.getSeaoId(),
                 dtoAward.getSeaoStatus(),
                 dtoAward.getStartDate(),
-                amountCents,
+                amount,
                 currency
             ));
 
@@ -231,16 +237,22 @@ public class DataFileRepository
 
         for (ca.seao.data_ingester.Dto.Contract dtoContract : dtoContracts)
         {
-            ca.seao.data_ingester.Dto.Value value = dtoContract.getValue();
-            Long amountCents = value != null ? value.getAmount() : Long.valueOf(0);
+            ca.seao.data_ingester.Dto.AmountValue value = dtoContract.getValue();
+            
             String currency = value != null ? value.getCurrency() : null;
+            Long amount = Long.valueOf(0);
+            
+            if (value != null && value.getAmount() != null)
+            {
+            	amount = value.getAmount().longValue();
+            }
 
             contrRepo.insert(new Contract(
                 releaseId,
                 dtoContract.getAwardId(),
                 dtoContract.getSeaoId(),
                 dtoContract.getEndDate(),
-                amountCents,
+                amount,
                 currency
             ));
         }

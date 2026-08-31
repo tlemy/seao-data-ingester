@@ -2,6 +2,7 @@ package ca.seao.data_ingester.Mapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -151,7 +152,7 @@ public class DataFileMapperTest
 		assertEquals("20049807", award.getSeaoId());
 		assertEquals("active", award.getSeaoStatus());
 		assertEquals(Date.valueOf("2024-09-18"), award.getStartDate());
-		assertEquals(4096701, award.getValue().getAmount());
+		assertEquals("92233720368547758.07", award.getValue().getAmount().toString());
 		assertEquals("CAD", award.getValue().getCurrency());
 		assertEquals(1, award.getSuppliers().size());
 		assertEquals("RESIDENCE LAFLEUR INC.", award.getSuppliers().get(0).getSeaoName());
@@ -164,7 +165,7 @@ public class DataFileMapperTest
 		assertEquals("20049807", contract.getSeaoId());
 		assertEquals("20049807", contract.getAwardId());
 		assertEquals(Date.valueOf("2024-09-18"), contract.getEndDate());
-		assertEquals(4096701, contract.getValue().getAmount());
+		assertEquals(BigDecimal.valueOf(40967.01), contract.getValue().getAmount());
 		assertEquals("CAD", contract.getValue().getCurrency());
 	}
 }
