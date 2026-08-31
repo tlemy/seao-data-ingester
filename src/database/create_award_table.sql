@@ -4,7 +4,7 @@ CREATE TABLE award (
     seao_id VARCHAR(64),
     seao_status VARCHAR(16),
     start_date DATE,
-    amount_cents BIGINT,
+    amount BIGINT,
     currency VARCHAR(3),
     FOREIGN KEY (release_id) REFERENCES release(id)
 )

@@ -4,7 +4,7 @@ CREATE TABLE contract (
     award_id BIGINT,
     seao_id VARCHAR(64),
     end_date DATE,
-    amount_cents BIGINT,
+    amount BIGINT,
     currency VARCHAR(3),
     FOREIGN KEY (release_id) REFERENCES release(id),
     FOREIGN KEY (award_id) REFERENCES award(id)
