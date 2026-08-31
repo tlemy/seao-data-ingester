@@ -1,20 +1,22 @@
 package ca.seao.data_ingester.Dto;
 
+import java.math.BigDecimal;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class Value
+public class AmountValue
 {
     @JsonProperty("amount")
-	private Long amount;
+	private BigDecimal amount;
 
     @JsonProperty("currency")
     private String currency;
 
-    public Value()
+    public AmountValue()
     {
     }
 
-    public Long getAmount()
+    public BigDecimal getAmount()
     {
         return amount;
     }
@@ -24,9 +26,9 @@ public class Value
         return currency;
     }
     
-    public void setAmount(float amount)
+    public void setAmount(BigDecimal amount)
     {
-		this.amount = Long.valueOf((int) (amount * 100)); // to get cents
+		this.amount = amount; // to get cents
 	}
 
 	public void setCurrency(String currency)

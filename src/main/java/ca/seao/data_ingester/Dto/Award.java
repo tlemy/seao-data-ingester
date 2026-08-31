@@ -17,7 +17,7 @@ public class Award
     private Date startDate;
 
     @JsonProperty("value")
-    private Value value;
+    private AmountValue value;
 
     @JsonProperty("suppliers")
     private List<Supplier> suppliers;
@@ -41,7 +41,7 @@ public class Award
         return startDate;
     }
 
-    public Value getValue()
+    public AmountValue getValue()
     {
     	return value;
     }
@@ -66,7 +66,7 @@ public class Award
 		this.startDate = startDate;
 	}
 
-	public void setValue(Value value)
+	public void setValue(AmountValue value)
 	{
 		this.value = value;
 	}

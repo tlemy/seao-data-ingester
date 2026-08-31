@@ -12,17 +12,17 @@ public class Award
     
     private Date startDate;
 
-    private Long amountCents;
+    private Long amount;
     
     private String currency;
 
-    public Award(int releaseId, String seaoId, String seaoStatus, Date startDate, Long amountCents, String currency)
+    public Award(int releaseId, String seaoId, String seaoStatus, Date startDate, Long amount, String currency)
     {
         this.releaseId = releaseId;
         this.seaoId = seaoId;
         this.seaoStatus = seaoStatus;
         this.startDate = startDate;
-        this.amountCents = amountCents;
+        this.amount = amount;
         this.currency = currency;
     }
     
@@ -46,9 +46,9 @@ public class Award
         return startDate;
     }
 
-    public Long getAmountCents()
+    public Long getAmount()
     {
-        return amountCents;
+        return amount;
     }
 
     public String getCurrency()

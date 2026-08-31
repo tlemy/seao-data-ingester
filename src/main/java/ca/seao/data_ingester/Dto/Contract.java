@@ -16,7 +16,7 @@ public class Contract
     private Date endDate;
 
     @JsonProperty("value")
-    private Value value;
+    private AmountValue value;
 
     public Contract()
     {
@@ -37,7 +37,7 @@ public class Contract
         return endDate;
     }
 
-    public Value getValue()
+    public AmountValue getValue()
     {
     	return this.value;
     }
@@ -57,7 +57,7 @@ public class Contract
 		this.endDate = endDate;
 	}
 
-	public void setValue(Value value)
+	public void setValue(AmountValue value)
 	{
 		this.value = value;
 	}

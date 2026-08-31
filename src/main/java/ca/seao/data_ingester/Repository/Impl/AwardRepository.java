@@ -28,7 +28,7 @@ public class AwardRepository
             stmt.setString(2, award.getSeaoId());
             stmt.setString(3, award.getSeaoStatus());
             stmt.setDate(4, award.getStartDate());
-            stmt.setLong(5, award.getAmountCents());
+            stmt.setLong(5, award.getAmount());
             stmt.setString(6, award.getCurrency());
 
             try (ResultSet rs = stmt.executeQuery())
