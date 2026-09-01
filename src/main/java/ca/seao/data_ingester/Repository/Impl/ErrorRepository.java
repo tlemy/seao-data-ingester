@@ -23,7 +23,7 @@ public class ErrorRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlErrorInsert()))
         {
-            stmt.setInt(1, error.getResourceId());
+            stmt.setLong(1, error.getResourceId());
             stmt.setString(2, error.getErrorMessage());
             stmt.executeUpdate();
         }

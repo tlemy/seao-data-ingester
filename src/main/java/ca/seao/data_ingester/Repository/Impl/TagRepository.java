@@ -23,7 +23,7 @@ public class TagRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTagInsert()))
         {
-            stmt.setInt(1, tag.getReleaseId());
+            stmt.setLong(1, tag.getReleaseId());
             stmt.setString(2, tag.getTagName());
             stmt.executeUpdate();
         }

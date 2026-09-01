@@ -2,17 +2,17 @@ package ca.seao.data_ingester.Dao;
 
 public class Tag
 {
-    private int releaseId;
+    private long releaseId;
 
     private String tagName;
 
-    public Tag(int releaseId, String tagName)
+    public Tag(long releaseId, String tagName)
     {
         this.releaseId = releaseId;
         this.tagName = tagName;
     }
 
-    public int getReleaseId()
+    public long getReleaseId()
     {
         return releaseId;
     }

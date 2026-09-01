@@ -24,7 +24,7 @@ public class AwardRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAwardInsert()))
         {
-            stmt.setInt(1, award.getReleaseId());
+            stmt.setLong(1, award.getReleaseId());
             stmt.setString(2, award.getSeaoId());
             stmt.setString(3, award.getSeaoStatus());
             stmt.setDate(4, award.getStartDate());

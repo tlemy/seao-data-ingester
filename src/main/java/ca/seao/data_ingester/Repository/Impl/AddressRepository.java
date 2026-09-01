@@ -23,7 +23,7 @@ public class AddressRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAddressInsert()))
         {
-            stmt.setInt(1, address.getPartyId());
+            stmt.setLong(1, address.getPartyId());
             stmt.setString(2, address.getStreet());
             stmt.setString(3, address.getCity());
             stmt.setString(4, address.getRegion());

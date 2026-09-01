@@ -23,7 +23,7 @@ public class SupplierRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlSupplierInsert()))
         {
-            stmt.setInt(1, supplier.getAwardId());
+            stmt.setLong(1, supplier.getAwardId());
             stmt.setString(2, supplier.getSeaoName());
             stmt.setString(3, supplier.getSeaoId());
             stmt.executeUpdate();

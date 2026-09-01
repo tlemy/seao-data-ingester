@@ -2,20 +2,20 @@ package ca.seao.data_ingester.Dao;
 
 public class Supplier
 {
-    private int awardId;
+    private long awardId;
 
     private String seaoName;
 
     private String seaoId;
 
-    public Supplier(int awardId, String seaoName, String seaoId)
+    public Supplier(long awardId, String seaoName, String seaoId)
     {
         this.awardId = awardId;
         this.seaoName = seaoName;
         this.seaoId = seaoId;
     }
 
-    public int getAwardId()
+    public long getAwardId()
     {
         return awardId;
     }

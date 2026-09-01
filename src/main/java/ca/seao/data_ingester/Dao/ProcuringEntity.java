@@ -2,7 +2,7 @@ package ca.seao.data_ingester.Dao;
 
 public class ProcuringEntity
 {
-    private int tenderId;
+    private long tenderId;
 
     private String seaoName;
 
@@ -15,7 +15,7 @@ public class ProcuringEntity
         this.seaoPartyId = seaoPartyId;
     }
 
-    public int getTenderId()
+    public long getTenderId()
     {
         return tenderId;
     }

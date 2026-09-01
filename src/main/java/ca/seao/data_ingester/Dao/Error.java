@@ -2,9 +2,7 @@ package ca.seao.data_ingester.Dao;
 
 public class Error
 {
-	private int id;
-	
-	private int resourceId;
+	private long resourceId;
 	
 	private String errorMessage;
 	
@@ -14,12 +12,7 @@ public class Error
 		this.errorMessage = errorMessage;
 	}
 	
-	public int getId()
-	{
-		return id;
-	}
-
-	public int getResourceId()
+	public long getResourceId()
 	{
 		return resourceId;
 	}

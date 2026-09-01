@@ -2,7 +2,7 @@ package ca.seao.data_ingester.Dao;
 
 public class Item
 {
-    private int tenderId;
+    private long tenderId;
 
     private String seaoId;
 
@@ -12,7 +12,7 @@ public class Item
 
     private String classDesc;
 
-    public Item(int tenderId, String seaoId, String seaoDescription, String classId, String classDesc)
+    public Item(long tenderId, String seaoId, String seaoDescription, String classId, String classDesc)
     {
         this.tenderId = tenderId;
         this.seaoId = seaoId;
@@ -21,7 +21,7 @@ public class Item
         this.classDesc = classDesc;
     }
 
-    public int getTenderId()
+    public long getTenderId()
     {
         return tenderId;
     }

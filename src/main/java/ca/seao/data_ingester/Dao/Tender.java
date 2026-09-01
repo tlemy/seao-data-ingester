@@ -4,7 +4,7 @@ import java.sql.Date;
 
 public class Tender
 {
-    private int releaseId;
+    private long releaseId;
 
     private String seaoId;
 
@@ -20,7 +20,7 @@ public class Tender
 
     private int numberTenderers;
 
-    public Tender(int releaseId, String seaoId, String title, String seaoStatus, String procurementMethod,
+    public Tender(long releaseId, String seaoId, String title, String seaoStatus, String procurementMethod,
             String procurementCategory, Date startDate, int numberTenderers)
     {
         this.releaseId = releaseId;
@@ -33,7 +33,7 @@ public class Tender
         this.numberTenderers = numberTenderers;
     }
 
-    public int getReleaseId()
+    public long getReleaseId()
     {
         return releaseId;
     }

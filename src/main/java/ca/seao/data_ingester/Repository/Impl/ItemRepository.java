@@ -23,7 +23,7 @@ public class ItemRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlItemInsert()))
         {
-            stmt.setInt(1, item.getTenderId());
+            stmt.setLong(1, item.getTenderId());
             stmt.setString(2, item.getSeaoId());
             stmt.setString(3, item.getSeaoDescription());
             stmt.setString(4, item.getClassId());

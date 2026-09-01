@@ -4,7 +4,7 @@ import java.sql.Date;
 
 public class Award
 {
-    private int releaseId;
+    private long releaseId;
 
     private String seaoId;
 
@@ -16,7 +16,7 @@ public class Award
     
     private String currency;
 
-    public Award(int releaseId, String seaoId, String seaoStatus, Date startDate, Long amount, String currency)
+    public Award(long releaseId, String seaoId, String seaoStatus, Date startDate, Long amount, String currency)
     {
         this.releaseId = releaseId;
         this.seaoId = seaoId;
@@ -26,7 +26,7 @@ public class Award
         this.currency = currency;
     }
     
-    public int getReleaseId()
+    public long getReleaseId()
     {
         return releaseId;
     }

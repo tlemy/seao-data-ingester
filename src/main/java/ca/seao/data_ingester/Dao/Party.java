@@ -2,7 +2,7 @@ package ca.seao.data_ingester.Dao;
 
 public class Party
 {
-    private int releaseId;
+    private long releaseId;
 
     private String seaoName;
 
@@ -10,7 +10,7 @@ public class Party
 
     private String detail;
 
-    public Party(int releaseId, String seaoName, String seaoId, String detail)
+    public Party(long releaseId, String seaoName, String seaoId, String detail)
     {
         this.releaseId = releaseId;
         this.seaoName = seaoName;
@@ -18,7 +18,7 @@ public class Party
         this.detail = detail;
     }
 
-    public int getReleaseId()
+    public long getReleaseId()
     {
         return releaseId;
     }

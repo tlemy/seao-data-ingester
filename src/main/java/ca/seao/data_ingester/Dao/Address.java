@@ -2,7 +2,7 @@ package ca.seao.data_ingester.Dao;
 
 public class Address
 {
-    private int partyId;
+    private long partyId;
 
     private String street;
 
@@ -24,7 +24,7 @@ public class Address
         this.country = country;
     }
 
-    public int getPartyId()
+    public long getPartyId()
     {
         return partyId;
     }

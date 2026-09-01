@@ -24,7 +24,7 @@ public class TenderRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderInsert()))
         {
-            stmt.setInt(1, tender.getReleaseId());
+            stmt.setLong(1, tender.getReleaseId());
             stmt.setString(2, tender.getSeaoId());
             stmt.setString(3, tender.getTitle());
             stmt.setString(4, tender.getSeaoStatus());

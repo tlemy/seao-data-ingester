@@ -23,7 +23,7 @@ public class RoleRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlRoleInsert()))
         {
-            stmt.setInt(1, role.getPartyId());
+            stmt.setLong(1, role.getPartyId());
             stmt.setString(2, role.getTagName());
             stmt.executeUpdate();
         }

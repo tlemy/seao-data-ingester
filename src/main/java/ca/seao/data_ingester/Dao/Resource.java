@@ -4,8 +4,6 @@ import java.nio.file.Path;
 
 public class Resource
 {
-	private int id;
-	
 	private String seaoId;
 
     private String name;
@@ -36,11 +34,6 @@ public class Resource
         return format;
     }
 
-	public int getId()
-	{
-		return id;
-	}
-	
 	public Path getPath()
 	{
 		return path;
