@@ -24,7 +24,7 @@ public class PartyRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlPartyInsert()))
         {
-            stmt.setInt(1, party.getReleaseId());
+            stmt.setLong(1, party.getReleaseId());
             stmt.setString(2, party.getSeaoName());
             stmt.setString(3, party.getSeaoId());
             stmt.setString(4, party.getDetail());

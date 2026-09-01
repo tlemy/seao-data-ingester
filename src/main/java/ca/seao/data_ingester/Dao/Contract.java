@@ -6,7 +6,7 @@ public class Contract
 {
     private long releaseId;
 
-    private String awardId;
+    private String awardSeaoId;
 
     private String seaoId;
 
@@ -16,10 +16,10 @@ public class Contract
 
     private String currency;
 
-    public Contract(long releaseId, String awardId, String seaoId, Date endDate, Long amountCents, String currency)
+    public Contract(long releaseId, String awardSeaoId, String seaoId, Date endDate, Long amountCents, String currency)
     {
         this.releaseId = releaseId;
-        this.awardId = awardId;
+        this.awardSeaoId = awardSeaoId;
         this.seaoId = seaoId;
         this.endDate = endDate;
         this.amountCents = amountCents;
@@ -31,9 +31,9 @@ public class Contract
         return releaseId;
     }
 
-    public String getAwardId()
+    public String getAwardSeaoId()
     {
-        return awardId;
+        return awardSeaoId;
     }
 
     public String getSeaoId()

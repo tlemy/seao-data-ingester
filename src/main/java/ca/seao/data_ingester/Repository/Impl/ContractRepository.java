@@ -24,7 +24,7 @@ public class ContractRepository
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlContractInsert()))
         {
             stmt.setLong(1, contract.getReleaseId());
-            stmt.setLong(2, contract.getAwardId());
+            stmt.setString(2, contract.getAwardSeaoId());
             stmt.setString(3, contract.getSeaoId());
             stmt.setDate(4, contract.getEndDate());
             stmt.setLong(5, contract.getAmountCents());

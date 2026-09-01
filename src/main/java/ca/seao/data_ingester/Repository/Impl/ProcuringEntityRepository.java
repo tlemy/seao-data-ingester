@@ -23,7 +23,7 @@ public class ProcuringEntityRepository
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlProcuringEntityInsert()))
         {
-            stmt.setInt(1, procuringEntity.getTenderId());
+            stmt.setLong(1, procuringEntity.getTenderId());
             stmt.setString(2, procuringEntity.getSeaoName());
             stmt.setString(3, procuringEntity.getSeaoPartyId());
             stmt.executeUpdate();

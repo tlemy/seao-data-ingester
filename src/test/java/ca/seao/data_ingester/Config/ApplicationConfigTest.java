@@ -57,7 +57,7 @@ public class ApplicationConfigTest
             () -> assertEquals("INSERT INTO procuringEntity (tender_id, seao_name, seao_party_id) VALUES (?, ?, ?)", config.getSqlProcuringEntityInsert()),
             () -> assertEquals("INSERT INTO award (release_id, seao_id, seao_status, start_date, amount, currency) VALUES (?, ?, ?, ?, ?, ?) RETURNING id", config.getSqlAwardInsert()),
             () -> assertEquals("INSERT INTO supplier (award_id, seao_name, seao_id) VALUES (?, ?, ?)", config.getSqlSupplierInsert()),
-            () -> assertEquals("INSERT INTO contract (release_id, award_id, seao_id, end_date, amount, currency) VALUES (?, ?, ?, ?, ?, ?)", config.getSqlContractInsert()),
+            () -> assertEquals("INSERT INTO contract (release_id, award_seao_id, seao_id, end_date, amount, currency) VALUES (?, ?, ?, ?, ?, ?)", config.getSqlContractInsert()),
             () -> assertEquals("INSERT INTO party (release_id, seao_name, seao_id, detail) VALUES (?, ?, ?, ?) RETURNING id", config.getSqlPartyInsert()),
             () -> assertEquals("INSERT INTO address (party_id, street, city, region, postal_code, country) VALUES (?, ?, ?, ?, ?, ?)", config.getSqlAddressInsert()),
             () -> assertEquals("INSERT INTO role (party_id, tag_name) VALUES (?, ?)", config.getSqlRoleInsert()),

@@ -249,7 +249,7 @@ public class DataFileRepository
 
             contrRepo.insert(new Contract(
                 releaseId,
-                dtoContract.getAwardId(),
+                dtoContract.getAwardSeaoId(),
                 dtoContract.getSeaoId(),
                 dtoContract.getEndDate(),
                 amount,

@@ -10,7 +10,7 @@ public class Contract
     private String seaoId;
 
     @JsonProperty("awardID")
-	private String awardId;
+	private String awardSeaoId;
 
     @JsonProperty("dateSigned")
     private Date endDate;
@@ -27,9 +27,9 @@ public class Contract
         return seaoId;
     }
 
-    public String getAwardId()
+    public String getAwardSeaoId()
     {
-        return awardId;
+        return awardSeaoId;
     }
 
     public Date getEndDate()
@@ -47,9 +47,9 @@ public class Contract
 		this.seaoId = seaoId;
 	}
 
-	public void setAwardId(String awardId)
+	public void setAwardSeaoId(String awardSeaoId)
 	{
-		this.awardId = awardId;
+		this.awardSeaoId = awardSeaoId;
 	}
 
 	public void setEndDate(Date endDate)

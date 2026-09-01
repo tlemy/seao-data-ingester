@@ -163,7 +163,7 @@ public class DataFileMapperTest
 	public void whenJsonToDataFile_validContract()
 	{
 		assertEquals("20049807", contract.getSeaoId());
-		assertEquals("20049807", contract.getAwardId());
+		assertEquals("20049807", contract.getAwardSeaoId());
 		assertEquals(Date.valueOf("2024-09-18"), contract.getEndDate());
 		assertEquals(BigDecimal.valueOf(40967.01), contract.getValue().getAmount());
 		assertEquals("CAD", contract.getValue().getCurrency());
