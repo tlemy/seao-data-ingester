@@ -10,20 +10,21 @@ public class FileUtilities
     {
         StringBuilder strBuilder = new StringBuilder();
         File file = new File(filepath);
-        Scanner scanner;
-
-        try
+        if (!file.exists())
         {
-            scanner = new Scanner(file);
+            return "";
+        }
 
-            while (scanner.hasNext())   
+        try (Scanner scanner = new Scanner(file))
+        {
+            while (scanner.hasNext())
             {
                 strBuilder.append(scanner.nextLine());
             }
         }
         catch (FileNotFoundException e)
         {
-            e.printStackTrace();
+            return "";
         }
 
         return strBuilder.toString();

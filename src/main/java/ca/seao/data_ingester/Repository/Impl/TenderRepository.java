@@ -5,23 +5,26 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.springframework.stereotype.Repository;
+
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Tender;
 import ca.seao.data_ingester.Exception.TenderRepositoryException;
 
+@Repository
 public class TenderRepository
 {
     private final Connection conn;
+    private final ApplicationConfig config;
 
-    public TenderRepository(Connection conn)
+    public TenderRepository(Connection conn, ApplicationConfig config)
     {
         this.conn = conn;
+        this.config = config;
     }
 
     public int insert(Tender tender) throws SQLException
     {
-        ApplicationConfig config = ApplicationConfig.getInstance();
-
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderInsert()))
         {
             stmt.setLong(1, tender.getReleaseId());

@@ -7,23 +7,26 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.stereotype.Repository;
+
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Release;
 import ca.seao.data_ingester.Exception.ReleaseRepositoryException;
 
+@Repository
 public class ReleaseRepository
 {
     private final Connection conn;
+    private final ApplicationConfig config;
 
-    public ReleaseRepository(Connection conn)
+    public ReleaseRepository(Connection conn, ApplicationConfig config)
     {
         this.conn = conn;
+        this.config = config;
     }
 
     public int insert(Release release) throws SQLException
     {
-        ApplicationConfig config = ApplicationConfig.getInstance();
-
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseInsert()))
         {
             stmt.setString(1, release.getOcid());
@@ -44,7 +47,6 @@ public class ReleaseRepository
 
     public Map<String, String> selectAllReleaseNames()
     {
-        ApplicationConfig config = ApplicationConfig.getInstance();
         Map<String, String> map = new HashMap<>();
 
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlReleaseSelect()))

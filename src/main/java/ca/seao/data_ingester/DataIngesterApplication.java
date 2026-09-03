@@ -11,9 +11,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import ca.seao.data_ingester.Client.SeaoClient;
-import ca.seao.data_ingester.DataSource.DataSource;
-import ca.seao.data_ingester.DataSource.DataSourceImpl;
 import ca.seao.data_ingester.Dao.Resource;
 import ca.seao.data_ingester.Loader.Loader;
 import ca.seao.data_ingester.Processor.JsonProcessor_v1_1;
@@ -21,11 +18,14 @@ import ca.seao.data_ingester.Processor.JsonProcessor_v1_1;
 @SpringBootApplication
 public class DataIngesterApplication implements CommandLineRunner
 {
-	private Loader loader;
+	private final Loader loader;
+	private final JsonProcessor_v1_1 jsonProcessor_v1_1;
 	
-	private DataSource dataSrc;
-	
-	private JsonProcessor_v1_1 jsonProcessor_v1_1;
+	public DataIngesterApplication(Loader loader, JsonProcessor_v1_1 jsonProcessor_v1_1)
+	{
+		this.loader = loader;
+		this.jsonProcessor_v1_1 = jsonProcessor_v1_1;
+	}
 	
 	public static void main(String[] args)
 	{
@@ -35,8 +35,6 @@ public class DataIngesterApplication implements CommandLineRunner
 	@Override
 	public void run(String... args)
 	{
-		init();
-		
 		Map<String, String> mappedArgs = mapParams(args);
 		
 		if (mappedArgs.containsKey("id") && mappedArgs.containsKey("format"))
@@ -92,13 +90,6 @@ public class DataIngesterApplication implements CommandLineRunner
 			
 			deleteResource(res);
 		}
-	}
-	
-	private void init()
-	{
-		loader = new Loader(new SeaoClient());
-		dataSrc = DataSourceImpl.getInstance();
-		jsonProcessor_v1_1 = new JsonProcessor_v1_1(dataSrc.getConnection());
 	}
 	
 	private void downloadResource(Resource resource)

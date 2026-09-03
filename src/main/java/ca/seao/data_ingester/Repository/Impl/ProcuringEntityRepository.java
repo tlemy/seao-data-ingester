@@ -4,23 +4,26 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+import org.springframework.stereotype.Repository;
+
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.ProcuringEntity;
 import ca.seao.data_ingester.Exception.ProcuringEntityRepositoryException;
 
+@Repository
 public class ProcuringEntityRepository
 {
     private final Connection conn;
+    private final ApplicationConfig config;
 
-    public ProcuringEntityRepository(Connection conn)
+    public ProcuringEntityRepository(Connection conn, ApplicationConfig config)
     {
         this.conn = conn;
+        this.config = config;
     }
 
     public void insert(ProcuringEntity procuringEntity) throws SQLException
     {
-        ApplicationConfig config = ApplicationConfig.getInstance();
-
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlProcuringEntityInsert()))
         {
             stmt.setLong(1, procuringEntity.getTenderId());

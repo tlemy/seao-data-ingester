@@ -3,114 +3,96 @@ package ca.seao.data_ingester.Config;
 import java.io.FileInputStream;
 import java.util.Properties;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
+
+@Configuration
+@ConfigurationProperties
+@PropertySource("classpath:application.properties")
 public class ApplicationConfig
 {
+    @Value("${data.loader.seao-url}")
     private String loaderSeaoUrl;
 
+    @Value("${data.loader.download-path}")
     private String loaderDownloadPath;
 
+    @Value("${data.loader.last-load-year:0}")
     private int loaderLastLoadYear;
 
+    @Value("${data.loader.last-load-month:0}")
     private int loaderLastLoadMonth;
 
+    @Value("${data.loader.last-load-week:0}")
     private int loaderLastLoadWeek;
 
+    @Value("${data.loader.item.class-name}")
     private String loaderItemClassName;
 
+    @Value("${data.loader.attribute.id-name}")
     private String loaderIdAttributeName;
 
+    @Value("${data.loader.attribute.url-name}")
     private String loaderUrlAttributeName;
 
+    @Value("${data.loader.attribute.format-name}")
     private String loaderFormatAttributeName;
-    
+
+    @Value("${data.seao.db}")
     private String dbUrl;
 
+    @Value("${data.seao.user}")
     private String dbUser;
 
+    @Value("${data.seao.pass}")
     private String dbPass;
 
+    @Value("${data.sql.resource.insert}")
     private String sqlResourceInsert;
 
+    @Value("${data.sql.release.insert}")
     private String sqlReleaseInsert;
 
+    @Value("${data.sql.tender.insert}")
     private String sqlTenderInsert;
 
+    @Value("${data.sql.item.insert}")
     private String sqlItemInsert;
 
+    @Value("${data.sql.procuringEntity.insert}")
     private String sqlProcuringEntityInsert;
 
+    @Value("${data.sql.award.insert}")
     private String sqlAwardInsert;
 
+    @Value("${data.sql.supplier.insert}")
     private String sqlSupplierInsert;
 
+    @Value("${data.sql.contract.insert}")
     private String sqlContractInsert;
 
+    @Value("${data.sql.party.insert}")
     private String sqlPartyInsert;
 
+    @Value("${data.sql.address.insert}")
     private String sqlAddressInsert;
 
+    @Value("${data.sql.role.insert}")
     private String sqlRoleInsert;
 
+    @Value("${data.sql.tag.insert}")
     private String sqlTagInsert;
 
+    @Value("${data.sql.error.insert}")
     private String sqlErrorInsert;
-    
+
+    @Value("${data.sql.resource.select}")
     private String sqlResourceSelect;
 
+    @Value("${data.sql.release.select}")
     private String sqlReleaseSelect;
-    
-    private static ApplicationConfig instance = null;
-    
-    private ApplicationConfig(String filename)
-    {
-    	Properties props = new Properties();
-    	
-    	try (FileInputStream fis = new FileInputStream(filename))
-    	{
-    		props.load(fis);
-    		
-    		loaderSeaoUrl = props.getProperty("data.loader.seao-url");
-            loaderLastLoadYear = Integer.parseInt(props.getProperty("data.loader.last-load-year", "0"));
-            loaderLastLoadMonth = Integer.parseInt(props.getProperty("data.loader.last-load-month", "0"));
-            loaderLastLoadWeek = Integer.parseInt(props.getProperty("data.loader.last-load-week", "0"));
-    		loaderDownloadPath = props.getProperty("data.loader.download-path");
-    		loaderItemClassName = props.getProperty("data.loader.item.class-name");
-            loaderIdAttributeName = props.getProperty("data.loader.attribute.id-name");
-    		loaderUrlAttributeName = props.getProperty("data.loader.attribute.url-name");
-    		loaderFormatAttributeName = props.getProperty("data.loader.attribute.format-name");
-            dbUrl = props.getProperty("data.seao.db");
-            dbUser = props.getProperty("data.seao.user");
-            dbPass = props.getProperty("data.seao.pass");
-            sqlResourceInsert = props.getProperty("data.sql.resource.insert");
-            sqlReleaseInsert = props.getProperty("data.sql.release.insert");
-            sqlReleaseSelect = props.getProperty("data.sql.release.select");
-            sqlTenderInsert = props.getProperty("data.sql.tender.insert");
-            sqlItemInsert = props.getProperty("data.sql.item.insert");
-            sqlProcuringEntityInsert = props.getProperty("data.sql.procuringEntity.insert");
-            sqlAwardInsert = props.getProperty("data.sql.award.insert");
-            sqlSupplierInsert = props.getProperty("data.sql.supplier.insert");
-            sqlContractInsert = props.getProperty("data.sql.contract.insert");
-            sqlPartyInsert = props.getProperty("data.sql.party.insert");
-            sqlAddressInsert = props.getProperty("data.sql.address.insert");
-            sqlRoleInsert = props.getProperty("data.sql.role.insert");
-            sqlTagInsert = props.getProperty("data.sql.tag.insert");
-            sqlErrorInsert = props.getProperty("data.sql.error.insert");
-            sqlResourceSelect = props.getProperty("data.sql.resource.select");
-    	}	
-    	catch (Exception e)
-    	{
-    		System.out.println(e.getMessage());
-    	}
-    }
-    
-    public static ApplicationConfig getInstance()
-    {
-    	if (instance == null)
-    	{
-    		instance = new ApplicationConfig("src/main/resources/application.properties");
-    	}
-    	return instance;
-    }
 
     public String getLoaderSeaoUrl()
     {
@@ -170,7 +152,7 @@ public class ApplicationConfig
     public String getDbPass()
     {
         return dbPass;
-	}
+    }
 
     public String getSqlResourceInsert()
     {
@@ -241,9 +223,37 @@ public class ApplicationConfig
     {
         return sqlErrorInsert;
     }
-    
+
     public String getSqlResourceSelect()
     {
-    	return sqlResourceSelect;
+        return sqlResourceSelect;
     }
+
+    public void setLoaderSeaoUrl(String loaderSeaoUrl) { this.loaderSeaoUrl = loaderSeaoUrl; }
+    public void setLoaderDownloadPath(String loaderDownloadPath) { this.loaderDownloadPath = loaderDownloadPath; }
+    public void setLoaderLastLoadYear(int loaderLastLoadYear) { this.loaderLastLoadYear = loaderLastLoadYear; }
+    public void setLoaderLastLoadMonth(int loaderLastLoadMonth) { this.loaderLastLoadMonth = loaderLastLoadMonth; }
+    public void setLoaderLastLoadWeek(int loaderLastLoadWeek) { this.loaderLastLoadWeek = loaderLastLoadWeek; }
+    public void setLoaderItemClassName(String loaderItemClassName) { this.loaderItemClassName = loaderItemClassName; }
+    public void setLoaderIdAttributeName(String loaderIdAttributeName) { this.loaderIdAttributeName = loaderIdAttributeName; }
+    public void setLoaderUrlAttributeName(String loaderUrlAttributeName) { this.loaderUrlAttributeName = loaderUrlAttributeName; }
+    public void setLoaderFormatAttributeName(String loaderFormatAttributeName) { this.loaderFormatAttributeName = loaderFormatAttributeName; }
+    public void setDbUrl(String dbUrl) { this.dbUrl = dbUrl; }
+    public void setDbUser(String dbUser) { this.dbUser = dbUser; }
+    public void setDbPass(String dbPass) { this.dbPass = dbPass; }
+    public void setSqlResourceInsert(String sqlResourceInsert) { this.sqlResourceInsert = sqlResourceInsert; }
+    public void setSqlReleaseInsert(String sqlReleaseInsert) { this.sqlReleaseInsert = sqlReleaseInsert; }
+    public void setSqlTenderInsert(String sqlTenderInsert) { this.sqlTenderInsert = sqlTenderInsert; }
+    public void setSqlItemInsert(String sqlItemInsert) { this.sqlItemInsert = sqlItemInsert; }
+    public void setSqlProcuringEntityInsert(String sqlProcuringEntityInsert) { this.sqlProcuringEntityInsert = sqlProcuringEntityInsert; }
+    public void setSqlAwardInsert(String sqlAwardInsert) { this.sqlAwardInsert = sqlAwardInsert; }
+    public void setSqlSupplierInsert(String sqlSupplierInsert) { this.sqlSupplierInsert = sqlSupplierInsert; }
+    public void setSqlContractInsert(String sqlContractInsert) { this.sqlContractInsert = sqlContractInsert; }
+    public void setSqlPartyInsert(String sqlPartyInsert) { this.sqlPartyInsert = sqlPartyInsert; }
+    public void setSqlAddressInsert(String sqlAddressInsert) { this.sqlAddressInsert = sqlAddressInsert; }
+    public void setSqlRoleInsert(String sqlRoleInsert) { this.sqlRoleInsert = sqlRoleInsert; }
+    public void setSqlTagInsert(String sqlTagInsert) { this.sqlTagInsert = sqlTagInsert; }
+    public void setSqlErrorInsert(String sqlErrorInsert) { this.sqlErrorInsert = sqlErrorInsert; }
+    public void setSqlResourceSelect(String sqlResourceSelect) { this.sqlResourceSelect = sqlResourceSelect; }
+    public void setSqlReleaseSelect(String sqlReleaseSelect) { this.sqlReleaseSelect = sqlReleaseSelect; }
 }

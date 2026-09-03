@@ -1,29 +1,33 @@
 package ca.seao.data_ingester.Loader;
 
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
-
-import ca.seao.data_ingester.Client.SeaoClient;
-import ca.seao.data_ingester.Config.ApplicationConfig;
-import ca.seao.data_ingester.Dao.Resource;
-
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
+import org.springframework.stereotype.Component;
+
+import ca.seao.data_ingester.Client.SeaoClient;
+import ca.seao.data_ingester.Config.ApplicationConfig;
+import ca.seao.data_ingester.Dao.Resource;
+
+@Component
 public class Loader
 {
-    private SeaoClient client;
+    private final SeaoClient client;
+    private final ApplicationConfig config;
 
     private String title;
 
-    public Loader(SeaoClient client)
+    public Loader(SeaoClient client, ApplicationConfig config)
     {
         this.client = client;
+        this.config = config;
     }
     
     public String getTitle()
@@ -33,8 +37,6 @@ public class Loader
 
     Document loadListPage()
     {
-    	ApplicationConfig config = ApplicationConfig.getInstance();
-    	
         try
         {
             Document doc = Jsoup.connect(config.getLoaderSeaoUrl()).get();
@@ -51,8 +53,6 @@ public class Loader
 
     Document loadResourcePage(Resource resource)
     {
-    	ApplicationConfig config = ApplicationConfig.getInstance();
-    	
         try 
         {
             Document doc = Jsoup.connect(String.format("%s/resource/%s", config.getLoaderSeaoUrl(), resource.getSeaoId())).get();
@@ -69,7 +69,6 @@ public class Loader
 
     public String retrieveResourceContentDownloadLink(Resource resource)
     {
-    	ApplicationConfig config = ApplicationConfig.getInstance();
         Document doc = loadResourcePage(resource);
         Elements list = doc.getElementsByAttribute("download");
         
@@ -78,7 +77,6 @@ public class Loader
     
     public List<Resource> retrieveFileList()
     {
-    	ApplicationConfig config = ApplicationConfig.getInstance();
         Document doc = loadListPage();
         List<Resource> files = new LinkedList<>();
         Elements list = doc.getElementsByClass(config.getLoaderItemClassName());
@@ -99,7 +97,6 @@ public class Loader
 
     public Path downloadFileForResource(String filename, String url)
     {
-    	ApplicationConfig config = ApplicationConfig.getInstance();
     	HttpResponse<byte[]> response = client.makeHttpRequest(url);
 
         if (response != null && response.statusCode() >= 200 && response.statusCode() < 300)

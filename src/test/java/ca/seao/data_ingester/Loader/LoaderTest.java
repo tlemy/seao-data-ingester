@@ -1,4 +1,4 @@
-package ca.seao.data_ingester.Loader;
+	package ca.seao.data_ingester.Loader;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import ca.seao.data_ingester.Client.SeaoClient;
+import ca.seao.data_ingester.Config.ApplicationConfigTestUtils;
 import ca.seao.data_ingester.Dao.Resource;
 
 public class LoaderTest
@@ -34,9 +35,9 @@ public class LoaderTest
     public static void init()
     {
         SeaoClient client = new SeaoClient();
-    	loader = new Loader(client);
+    	loader = new Loader(client, ApplicationConfigTestUtils.buildConfig());
     	resource = new Resource(ID, NAME, FORMAT);
-        list = loader.retrieveFileList();;
+        list = loader.retrieveFileList();
         downloadLink = loader.retrieveResourceContentDownloadLink(resource);
     }
     

@@ -4,39 +4,27 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+import org.springframework.context.annotation.Configuration;
+
 import ca.seao.data_ingester.Config.ApplicationConfig;
 
+@Configuration
 public class DataSourceImpl implements DataSource
 {
-	private Connection conn;
+	private final Connection conn;
 	
-	private static class LazyLoader
-	{
-		static final DataSource INSTANCE = new DataSourceImpl();
-	}
-	
-	private DataSourceImpl() throws NullPointerException
-	{
-		init(ApplicationConfig.getInstance());
-	}
-	
-	private void init(ApplicationConfig config)
+	public DataSourceImpl(ApplicationConfig config)
 	{
 		String url = String.format("%s?user=%s&password=%s&ssl=false", config.getDbUrl(), config.getDbUser(), config.getDbPass());
 		
 		try 
 		{
-			conn = DriverManager.getConnection(url);
+			this.conn = DriverManager.getConnection(url);
 		} 
 		catch (SQLException e)
 		{
-			e.printStackTrace();
+			throw new IllegalStateException("Unable to establish datasource connection", e);
 		}
-	}
-	
-	public static DataSource getInstance()
-	{
-		return LazyLoader.INSTANCE;
 	}
 	
 	public Connection getConnection()

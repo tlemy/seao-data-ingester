@@ -4,7 +4,11 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+import org.springframework.stereotype.Component;
+
+import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Resource;
+import ca.seao.data_ingester.DataSource.DataSource;
 import ca.seao.data_ingester.Dto.DataFile;
 import ca.seao.data_ingester.Exception.InvalidFormatException;
 import ca.seao.data_ingester.Exception.InvalidVersionException;
@@ -12,19 +16,24 @@ import ca.seao.data_ingester.Mapper.DataFileMapper;
 import ca.seao.data_ingester.Repository.Impl.DataFileRepository;
 import ca.seao.data_ingester.Utilities.FileUtilities;
 
+@Component
 public class JsonProcessor_v1_1 extends Processor
 {
 	public final String VERSION = "1.1";
 	
 	public final String FORMAT = "json";
 	
-	protected DataFileRepository dataRepo;
+	protected final DataFileRepository dataRepo;
 	
-	public JsonProcessor_v1_1(Connection conn)
+	public JsonProcessor_v1_1(DataSource dataSource, ApplicationConfig config)
 	{
-		super(conn);
-		
-		dataRepo = new DataFileRepository(conn);
+		this(dataSource.getConnection(), config);
+	}
+	
+	public JsonProcessor_v1_1(Connection conn, ApplicationConfig config)
+	{
+		super(conn, config);
+		dataRepo = new DataFileRepository(conn, config);
 	}
 	
 	public int tryProcessDataFile(Resource resource, int resourceId)

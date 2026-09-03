@@ -1,10 +1,10 @@
 package ca.seao.data_ingester.Processor;
 
-import java.sql.Connection;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Error;
 import ca.seao.data_ingester.Dao.Resource;
 import ca.seao.data_ingester.Repository.Impl.ErrorRepository;
@@ -12,14 +12,18 @@ import ca.seao.data_ingester.Repository.Impl.ResourceRepository;
 
 public class Processor
 {
-	private ResourceRepository resRepo;
+	private final ResourceRepository resRepo;
+	private final ErrorRepository errRepo;
 	
-	private ErrorRepository errRepo;
-	
-	public Processor(Connection conn)
+	public Processor(ResourceRepository resRepo, ErrorRepository errRepo)
 	{
-		resRepo = new ResourceRepository(conn);
-		errRepo = new ErrorRepository(conn);
+		this.resRepo = resRepo;
+		this.errRepo = errRepo;
+	}
+	
+	public Processor(java.sql.Connection conn, ApplicationConfig config)
+	{
+		this(new ResourceRepository(conn, config), new ErrorRepository(conn, config));
 	}
 	
 	public Integer tryInsertResource(Resource resource)

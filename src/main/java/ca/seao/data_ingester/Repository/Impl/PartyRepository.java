@@ -5,23 +5,26 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.springframework.stereotype.Repository;
+
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Party;
 import ca.seao.data_ingester.Exception.PartyRepositoryException;
 
+@Repository
 public class PartyRepository
 {
     private final Connection conn;
+    private final ApplicationConfig config;
 
-    public PartyRepository(Connection conn)
+    public PartyRepository(Connection conn, ApplicationConfig config)
     {
         this.conn = conn;
+        this.config = config;
     }
 
     public int insert(Party party) throws SQLException
     {
-        ApplicationConfig config = ApplicationConfig.getInstance();
-
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlPartyInsert()))
         {
             stmt.setLong(1, party.getReleaseId());

@@ -4,23 +4,26 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+import org.springframework.stereotype.Repository;
+
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Address;
 import ca.seao.data_ingester.Exception.AddressRepositoryException;
 
+@Repository
 public class AddressRepository
 {
     private final Connection conn;
+    private final ApplicationConfig config;
 
-    public AddressRepository(Connection conn)
+    public AddressRepository(Connection conn, ApplicationConfig config)
     {
         this.conn = conn;
+        this.config = config;
     }
 
     public void insert(Address address) throws SQLException
     {
-        ApplicationConfig config = ApplicationConfig.getInstance();
-
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlAddressInsert()))
         {
             stmt.setLong(1, address.getPartyId());
