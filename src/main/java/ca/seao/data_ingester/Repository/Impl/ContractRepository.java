@@ -1,6 +1,5 @@
 package ca.seao.data_ingester.Repository.Impl;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -9,21 +8,23 @@ import org.springframework.stereotype.Repository;
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Contract;
 import ca.seao.data_ingester.Exception.ContractRepositoryException;
+import ca.seao.data_ingester.DataSource.DataSource;
 
 @Repository
 public class ContractRepository
 {
-    private final Connection conn;
+    private final DataSource dataSource;
     private final ApplicationConfig config;
 
-    public ContractRepository(Connection conn, ApplicationConfig config)
+    public ContractRepository(DataSource dataSource, ApplicationConfig config)
     {
-        this.conn = conn;
+        this.dataSource = dataSource;
         this.config = config;
     }
 
     public void insert(Contract contract) throws SQLException
     {
+        java.sql.Connection conn = dataSource.getConnection();
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlContractInsert()))
         {
             stmt.setLong(1, contract.getReleaseId());

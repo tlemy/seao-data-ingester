@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import ca.seao.data_ingester.Config.ApplicationConfig;
+import ca.seao.data_ingester.DataSource.DataSource;
 import ca.seao.data_ingester.Dao.Error;
 import ca.seao.data_ingester.Dao.Resource;
 import ca.seao.data_ingester.Repository.Impl.ErrorRepository;
@@ -21,9 +22,9 @@ public class Processor
 		this.errRepo = errRepo;
 	}
 	
-	public Processor(java.sql.Connection conn, ApplicationConfig config)
+	public Processor(DataSource dataSource, ApplicationConfig config)
 	{
-		this(new ResourceRepository(conn, config), new ErrorRepository(conn, config));
+		this(new ResourceRepository(dataSource, config), new ErrorRepository(dataSource, config));
 	}
 	
 	public Integer tryInsertResource(Resource resource)

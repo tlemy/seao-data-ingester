@@ -1,6 +1,5 @@
 package ca.seao.data_ingester.Repository.Impl;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -10,21 +9,23 @@ import org.springframework.stereotype.Repository;
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Tender;
 import ca.seao.data_ingester.Exception.TenderRepositoryException;
+import ca.seao.data_ingester.DataSource.DataSource;
 
 @Repository
 public class TenderRepository
 {
-    private final Connection conn;
+    private final DataSource dataSource;
     private final ApplicationConfig config;
 
-    public TenderRepository(Connection conn, ApplicationConfig config)
+    public TenderRepository(DataSource dataSource, ApplicationConfig config)
     {
-        this.conn = conn;
+        this.dataSource = dataSource;
         this.config = config;
     }
 
     public int insert(Tender tender) throws SQLException
     {
+        java.sql.Connection conn = dataSource.getConnection();
         try (PreparedStatement stmt = conn.prepareStatement(config.getSqlTenderInsert()))
         {
             stmt.setLong(1, tender.getReleaseId());

@@ -1,11 +1,12 @@
 package ca.seao.data_ingester.Repository.Impl;
 
-import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
+
+import ca.seao.data_ingester.DataSource.DataSource;
 
 import ca.seao.data_ingester.Config.ApplicationConfig;
 import ca.seao.data_ingester.Dao.Address;
@@ -24,8 +25,8 @@ import ca.seao.data_ingester.Dto.DataFile;
 @Repository
 public class DataFileRepository
 {
-	private final Connection conn;
-	
+    private final DataSource dataSource;
+    
     private AddressRepository addrRepo;
 	
     private AwardRepository awardRepo;
@@ -48,21 +49,21 @@ public class DataFileRepository
 	
     private TenderRepository tenRepo;
 	
-	public DataFileRepository(Connection connection, ApplicationConfig config)
-	{
-		this.conn = connection;
-        this.addrRepo = new AddressRepository(connection, config);
-        this.awardRepo = new AwardRepository(connection, config);
-        this.contrRepo = new ContractRepository(connection, config);
-        this.itemRepo = new ItemRepository(connection, config);
-        this.partyRepo = new PartyRepository(connection, config);
-        this.procRepo = new ProcuringEntityRepository(connection, config);
-        this.relRepo = new ReleaseRepository(connection, config);
-        this.roleRepo = new RoleRepository(connection, config);
-        this.supRepo = new SupplierRepository(connection, config);
-        this.tagRepo = new TagRepository(connection, config);
-        this.tenRepo = new TenderRepository(connection, config);
-	}
+    public DataFileRepository(DataSource dataSource, ApplicationConfig config)
+    {
+        this.dataSource = dataSource;
+        this.addrRepo = new AddressRepository(dataSource, config);
+        this.awardRepo = new AwardRepository(dataSource, config);
+        this.contrRepo = new ContractRepository(dataSource, config);
+        this.itemRepo = new ItemRepository(dataSource, config);
+        this.partyRepo = new PartyRepository(dataSource, config);
+        this.procRepo = new ProcuringEntityRepository(dataSource, config);
+        this.relRepo = new ReleaseRepository(dataSource, config);
+        this.roleRepo = new RoleRepository(dataSource, config);
+        this.supRepo = new SupplierRepository(dataSource, config);
+        this.tagRepo = new TagRepository(dataSource, config);
+        this.tenRepo = new TenderRepository(dataSource, config);
+    }
 	
     public void insert(DataFile dataFile) throws SQLException
     {
@@ -80,6 +81,7 @@ public class DataFileRepository
         
         for (ca.seao.data_ingester.Dto.Release dtoRelease : releases)
         {
+            java.sql.Connection conn = dataSource.getConnection();
             try
             {
                 conn.setAutoCommit(false);

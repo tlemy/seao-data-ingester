@@ -1,7 +1,6 @@
 package ca.seao.data_ingester.Processor;
 
 import java.nio.file.Path;
-import java.sql.Connection;
 import java.sql.SQLException;
 
 import org.springframework.stereotype.Component;
@@ -24,16 +23,11 @@ public class JsonProcessor_v1_1 extends Processor
 	public final String FORMAT = "json";
 	
 	protected final DataFileRepository dataRepo;
-	
+    
 	public JsonProcessor_v1_1(DataSource dataSource, ApplicationConfig config)
 	{
-		this(dataSource.getConnection(), config);
-	}
-	
-	public JsonProcessor_v1_1(Connection conn, ApplicationConfig config)
-	{
-		super(conn, config);
-		dataRepo = new DataFileRepository(conn, config);
+		super(dataSource, config);
+		dataRepo = new DataFileRepository(dataSource, config);
 	}
 	
 	public int tryProcessDataFile(Resource resource, int resourceId)
